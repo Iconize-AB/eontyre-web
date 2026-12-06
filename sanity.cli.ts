@@ -11,6 +11,8 @@ const previewUrl = process.env.SANITY_STUDIO_PREVIEW_URL || 'http://localhost:30
 
 export default defineCliConfig({
   api: {projectId, dataset},
+  // The hosted Studio that `npm run deploy` updates.
+  deployment: {appId: 'i4t8fm4cp85qidfeub7l7gkk'},
   // The shared config in src/sanity/env.ts reads Next.js-style variables;
   // inline them into the standalone Studio bundle.
   vite: (config) => ({
