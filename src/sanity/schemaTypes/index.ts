@@ -3,6 +3,7 @@ import type {SchemaTypeDefinition} from 'sanity'
 import {blockSchemas} from '../../blocks/schemas'
 import {integration} from './documents/integration'
 import {integrationCategory} from './documents/integrationCategory'
+import {marketplaceCategory} from './documents/marketplaceCategory'
 import {page} from './documents/page'
 import {post} from './documents/post'
 import {siteSettings} from './documents/siteSettings'
@@ -18,6 +19,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings,
   integration,
   integrationCategory,
+  marketplaceCategory,
   post,
   // Shared objects
   link,

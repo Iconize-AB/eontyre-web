@@ -1,3 +1,18 @@
+import {bigCtaBlockFields} from './bigCta/query'
+import {heroSceneBlockFields} from './heroScene/query'
+import {platformBlockFields} from './platform/query'
+import {workflowTabsBlockFields} from './workflowTabs/query'
+import {connectedStackBlockFields} from './connectedStack/query'
+import {moduleCarouselBlockFields} from './moduleCarousel/query'
+import {seasonPlansBlockFields} from './seasonPlans/query'
+import {storiesBlockFields} from './stories/query'
+import {faqGroupsBlockFields} from './faqGroups/query'
+import {integrationMarketBlockFields} from './integrationMarket/query'
+import {pricingSetupBlockFields} from './pricingSetup/query'
+import {nextStepsBlockFields} from './nextSteps/query'
+import {demoFormBlockFields} from './demoForm/query'
+import {legalDocumentBlockFields} from './legalDocument/query'
+import {postGridBlockFields} from './postGrid/query'
 import {anchorNavBlockFields} from './anchorNav/query'
 import {ctaBannerBlockFields} from './ctaBanner/query'
 import {faqBlockFields} from './faq/query'
@@ -21,6 +36,21 @@ export const blocksProjection = /* groq */ `
     _key,
     _type,
     ${heroBlockFields},
+    ${bigCtaBlockFields},
+    ${heroSceneBlockFields},
+    ${platformBlockFields},
+    ${workflowTabsBlockFields},
+    ${connectedStackBlockFields},
+    ${moduleCarouselBlockFields},
+    ${seasonPlansBlockFields},
+    ${storiesBlockFields},
+    ${faqGroupsBlockFields},
+    ${integrationMarketBlockFields},
+    ${pricingSetupBlockFields},
+    ${nextStepsBlockFields},
+    ${demoFormBlockFields},
+    ${legalDocumentBlockFields},
+    ${postGridBlockFields},
     ${pageHeroBlockFields},
     ${anchorNavBlockFields},
     ${productScreenBlockFields},

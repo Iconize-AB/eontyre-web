@@ -24,8 +24,8 @@ export function LanguageSwitcher({labels = 'short', className = ''}: {labels?: '
         {locales.map((locale) => {
           const active = locale.id === current
           const href = localizedUrl(locale.id, pathInLocale(groups, current, path, locale.id))
-          const classes = `rounded-[2px] px-2 py-1 text-[14px] font-medium transition-colors duration-150 ${
-            active ? 'bg-fg text-bg' : 'text-fg hover:text-accent-text'
+          const classes = `rounded-full px-2.5 py-1 text-[12px] transition-colors duration-150 ${
+            active ? 'bg-fg text-bg' : 'text-fg-muted hover:text-fg'
           }`
           const content = labels === 'short' ? locale.short : locale.title
 

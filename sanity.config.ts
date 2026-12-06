@@ -14,7 +14,7 @@ import {SINGLETON_TYPES, structure} from './src/sanity/structure'
 import {integrationPageTemplates} from './src/sanity/templates'
 
 /** Document types that exist once per language. */
-const translatedTypes = ['page', 'integration', 'integrationCategory', 'post', 'siteSettings']
+const translatedTypes = ['page', 'integration', 'integrationCategory', 'marketplaceCategory', 'post', 'siteSettings']
 
 export default defineConfig({
   name: 'default',

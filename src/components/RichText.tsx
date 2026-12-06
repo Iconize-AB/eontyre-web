@@ -4,9 +4,9 @@ import {SmartLink} from './SmartLink'
 
 const sizes = {
   /** Block body copy: 18px, muted. */
-  lg: 'text-[18px] leading-[1.55] text-fg-muted [&>p+p]:mt-4',
+  lg: 'text-[16px] leading-[1.6] text-fg-muted [&>p+p]:mt-4',
   /** Hero intro: 19px. */
-  xl: 'text-[19px] leading-[1.55] text-fg-muted [&>p+p]:mt-4',
+  xl: 'text-[16px] leading-[1.6] text-fg-muted [&>p+p]:mt-4',
   /** Short item text in grids and cards. */
   base: 'text-[16px] leading-[1.55] text-fg-muted [&>p+p]:mt-2',
   /** Text inside bordered cards: 15px. */

@@ -2,6 +2,21 @@ import type {ComponentType} from 'react'
 
 import type {BlockOf, PageBlock} from '@/sanity/content-types'
 
+import {BigCtaBlock} from './bigCta/BigCtaBlock'
+import {HeroSceneBlock} from './heroScene/HeroSceneBlock'
+import {PlatformBlock} from './platform/PlatformBlock'
+import {WorkflowTabsBlock} from './workflowTabs/WorkflowTabsBlock'
+import {ConnectedStackBlock} from './connectedStack/ConnectedStackBlock'
+import {ModuleCarouselBlock} from './moduleCarousel/ModuleCarouselBlock'
+import {SeasonPlansBlock} from './seasonPlans/SeasonPlansBlock'
+import {StoriesBlock} from './stories/StoriesBlock'
+import {FaqGroupsBlock} from './faqGroups/FaqGroupsBlock'
+import {IntegrationMarketBlock} from './integrationMarket/IntegrationMarketBlock'
+import {PricingSetupBlock} from './pricingSetup/PricingSetupBlock'
+import {NextStepsBlock} from './nextSteps/NextStepsBlock'
+import {DemoFormBlock} from './demoForm/DemoFormBlock'
+import {LegalDocumentBlock} from './legalDocument/LegalDocumentBlock'
+import {PostGridBlock} from './postGrid/PostGridBlock'
 import {AnchorNavBlock} from './anchorNav/AnchorNavBlock'
 import {CtaBannerBlock} from './ctaBanner/CtaBannerBlock'
 import {FaqBlock} from './faq/FaqBlock'
@@ -29,6 +44,21 @@ type BlockProps<T extends PageBlock['_type']> = {block: BlockOf<T>; isFirst: boo
 
 const components: {[T in PageBlock['_type']]: ComponentType<BlockProps<T>>} = {
   heroBlock: HeroBlock,
+  bigCtaBlock: BigCtaBlock,
+  heroSceneBlock: HeroSceneBlock,
+  platformBlock: PlatformBlock,
+  workflowTabsBlock: WorkflowTabsBlock,
+  connectedStackBlock: ConnectedStackBlock,
+  moduleCarouselBlock: ModuleCarouselBlock,
+  seasonPlansBlock: SeasonPlansBlock,
+  storiesBlock: StoriesBlock,
+  faqGroupsBlock: FaqGroupsBlock,
+  integrationMarketBlock: IntegrationMarketBlock,
+  pricingSetupBlock: PricingSetupBlock,
+  nextStepsBlock: NextStepsBlock,
+  demoFormBlock: DemoFormBlock,
+  legalDocumentBlock: LegalDocumentBlock,
+  postGridBlock: PostGridBlock,
   pageHeroBlock: PageHeroBlock,
   anchorNavBlock: AnchorNavBlock,
   productScreenBlock: ProductScreenBlock,

@@ -51,13 +51,66 @@ export const structure: StructureResolver = (S, context) => {
                   id: `integrations-${locale.id}`,
                   title: locale.title,
                   icon: PlugIcon,
-                  filter: 'language == $language',
+                  filter: 'language == $language && marketplace != true',
                   params: {language: locale.id},
                   S,
                   context,
                 }),
               ),
             ),
+        ),
+      S.listItem()
+        .title('Integration marketplace')
+        .icon(PlugIcon)
+        .child(
+          S.list()
+            .title('Integration marketplace')
+            .items([
+              S.listItem()
+                .title('Connections')
+                .icon(PlugIcon)
+                .child(
+                  S.list()
+                    .title('Connections')
+                    .items(
+                      locales.map((locale) =>
+                        // The connections on the Integrations page, in this order. New ones need "Show in the integration marketplace" switched on.
+                        orderableDocumentListDeskItem({
+                          type: 'integration',
+                          id: `integration-marketplace-${locale.id}`,
+                          title: locale.title,
+                          icon: PlugIcon,
+                          filter: 'language == $language && marketplace == true',
+                          params: {language: locale.id},
+                          S,
+                          context,
+                        }),
+                      ),
+                    ),
+                ),
+              S.listItem()
+                .title('Categories')
+                .icon(TagIcon)
+                .child(
+                  S.list()
+                    .title('Categories')
+                    .items(
+                      locales.map((locale) =>
+                        // The category filter on the marketplace, in this order.
+                        orderableDocumentListDeskItem({
+                          type: 'marketplaceCategory',
+                          id: `marketplace-categories-${locale.id}`,
+                          title: locale.title,
+                          icon: TagIcon,
+                          filter: 'language == $language',
+                          params: {language: locale.id},
+                          S,
+                          context,
+                        }),
+                      ),
+                    ),
+                ),
+            ]),
         ),
       S.listItem()
         .title('Integration categories')
@@ -81,7 +134,7 @@ export const structure: StructureResolver = (S, context) => {
               ),
             ),
         ),
-      perLanguage('post', 'News'),
+      perLanguage('post', 'Blog posts'),
       S.divider(),
       S.listItem()
         .title('Site settings')

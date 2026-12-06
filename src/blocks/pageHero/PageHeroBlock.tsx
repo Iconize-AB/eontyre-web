@@ -4,7 +4,7 @@ import type {ReactNode} from 'react'
 import {Button} from '@/components/Button'
 import {hasRichText, RichText} from '@/components/RichText'
 import {SanityImage} from '@/components/SanityImage'
-import {Eyebrow, Section} from '@/components/Section'
+import {Section} from '@/components/Section'
 import type {BlocksContext} from '@/blocks'
 import type {BlockOf} from '@/sanity/content-types'
 
@@ -29,8 +29,8 @@ export function PageHeroBlock({block, isFirst, context}: {block: Block; isFirst:
 function Heading({block}: {block: Block}) {
   return (
     <>
-      <Eyebrow>{block.eyebrow}</Eyebrow>
-      <h1 className="type-page-h1">{block.heading}</h1>
+      {block.eyebrow && <p className="type-eyebrow mb-5">{block.eyebrow}</p>}
+      <h1 className="type-title">{block.heading}</h1>
     </>
   )
 }
@@ -77,7 +77,7 @@ function ContactLine({href, primary, children}: {href: string | null; primary: b
   )
 }
 
-/** Text only. With a body, the body sits in a right column aligned to the bottom of the heading. */
+/** Text only: label, big heading, and (when there is one) the body in the right half below the heading. */
 function TextHero({block}: {block: Block}) {
   const withBody = hasRichText(block.body)
 
@@ -85,22 +85,21 @@ function TextHero({block}: {block: Block}) {
     <Section
       settings={block}
       padded={false}
-      className={`block-pt ${withBody ? 'pb-12' : 'pb-[clamp(40px,5vw,64px)]'}`}
+      className="pt-[clamp(120px,13vw,190px)] pb-[clamp(48px,6vw,96px)]"
     >
-      {withBody ? (
-        <div className="container-wide grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] items-end gap-x-16 gap-y-6">
-          <div>
-            <Heading block={block} />
-            <Actions block={block} />
-          </div>
-          <RichText value={block.body} size="xl" className="max-w-[520px]" />
-        </div>
-      ) : (
-        <div className="container-wide [&_h1]:max-w-[960px]">
+      <div className="container-site">
+        <div className="max-w-[1100px]">
           <Heading block={block} />
-          <Actions block={block} />
         </div>
-      )}
+        {withBody && (
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2">
+            <div className="md:col-start-2">
+              <RichText value={block.body} size="lg" className="max-w-[500px]" />
+            </div>
+          </div>
+        )}
+        <Actions block={block} />
+      </div>
     </Section>
   )
 }

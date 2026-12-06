@@ -18,13 +18,13 @@ export function FaqList({questions, answers, openFirst}: FaqListProps) {
   const id = useId()
 
   return (
-    <ul className="flex flex-col border-b border-hairline">
+    <ul className="flex flex-col gap-3">
       {questions.map((question, index) => {
         const isOpen = open === index
         const buttonId = `${id}-q${index}`
         const panelId = `${id}-a${index}`
         return (
-          <li key={buttonId} className="border-t border-hairline">
+          <li key={buttonId} className="card-surface px-[30px]">
             <h3 className="m-0">
               <button
                 type="button"
@@ -32,10 +32,10 @@ export function FaqList({questions, answers, openFirst}: FaqListProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? -1 : index)}
-                className="flex w-full cursor-pointer items-center justify-between gap-6 py-[22px] text-left text-[18px] font-semibold text-fg"
+                className="flex w-full cursor-pointer items-center justify-between gap-6 py-[26px] text-left text-[16px] text-fg"
               >
                 {question}
-                <span aria-hidden="true" className="flex-none text-[24px] font-normal text-accent-text">
+                <span aria-hidden="true" className="flex-none text-[22px] font-normal text-fg-subtle">
                   {isOpen ? '−' : '+'}
                 </span>
               </button>

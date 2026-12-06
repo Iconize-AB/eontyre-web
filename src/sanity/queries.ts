@@ -1,7 +1,7 @@
 import {defineQuery} from 'next-sanity'
 
 import {blocksProjection} from '../blocks/query'
-import {postCardFields} from '../blocks/newsList/query'
+import {bigCtaBlockFields} from '../blocks/bigCta/query'
 import {imageFields, navItemFields, richTextFields} from './fragments'
 
 export const SETTINGS_QUERY = defineQuery(`
@@ -14,6 +14,10 @@ export const SETTINGS_QUERY = defineQuery(`
     secondaryLink{${navItemFields}},
     primaryCta{${navItemFields}},
     tagline,
+    footerWordmark{${imageFields}},
+    footerImage{${imageFields}},
+    newsletter{title, body, submitLabel, finePrint, successHeading},
+    socialLinks[]{_key, platform, url},
     footerColumns[]{_key, title, links[]{_key, ${navItemFields}}},
     contact{title, lines, link{${navItemFields}}},
     legal{copyright, link{${navItemFields}}}
@@ -61,15 +65,28 @@ export const INTEGRATION_SLUGS_QUERY = defineQuery(`
 
 export const POST_QUERY = defineQuery(`
   *[_type == "post" && language == $language && slug.current == $slug][0]{
-    ${postCardFields},
+    _id,
     _type,
+    title,
+    "slug": slug.current,
+    publishedAt,
+    category,
+    readTime,
+    excerpt,
+    mainImage{${imageFields}},
+    backLabel,
+    previousLabel,
+    nextLabel,
     body[]{
       _type == "block" => {${richTextFields}},
       _type == "image" => {_key, _type, caption, ${imageFields}}
     },
+    closingCta{${bigCtaBlockFields}},
     seo{title, description, image, noIndex},
-    "related": *[_type == "post" && language == $language && defined(slug.current) && slug.current != $slug]
-      | order(publishedAt desc)[0...3]{${postCardFields}}
+    "previous": *[_type == "post" && language == $language && defined(slug.current) && _id != ^._id && publishedAt >= ^.publishedAt]
+      | order(publishedAt asc, _id asc)[0]{title, "slug": slug.current},
+    "next": *[_type == "post" && language == $language && defined(slug.current) && _id != ^._id && publishedAt <= ^.publishedAt]
+      | order(publishedAt desc, _id desc)[0]{title, "slug": slug.current}
   }
 `)
 

@@ -51,7 +51,69 @@ export const siteSettings = defineType({
     defineField({name: 'secondaryLink', title: 'Secondary link', type: 'navItem', group: 'header'}),
     defineField({name: 'primaryCta', title: 'Primary button', type: 'navItem', group: 'header'}),
 
-    defineField({name: 'tagline', title: 'Tagline', type: 'text', rows: 2, group: 'footer'}),
+    defineField({
+      name: 'tagline',
+      title: 'Statement',
+      type: 'text',
+      rows: 2,
+      group: 'footer',
+      description: 'The line at the bottom right of the footer.',
+    }),
+    imageField({
+      name: 'footerWordmark',
+      title: 'Large logo',
+      group: 'footer',
+      description: 'The big logo across the footer. An SVG works best. Falls back to the header logo.',
+    }),
+    imageField({
+      name: 'footerImage',
+      title: 'Background image',
+      group: 'footer',
+      description: 'Shown behind the large logo.',
+    }),
+    defineField({
+      name: 'newsletter',
+      title: 'Newsletter',
+      type: 'object',
+      group: 'footer',
+      fields: [
+        defineField({name: 'title', title: 'Title', type: 'string'}),
+        defineField({name: 'body', title: 'Text', type: 'text', rows: 3}),
+        defineField({name: 'submitLabel', title: 'Button', type: 'string'}),
+        defineField({name: 'finePrint', title: 'Small print', type: 'string'}),
+        defineField({name: 'successHeading', title: 'Thank-you message', type: 'string'}),
+      ],
+    }),
+    defineField({
+      name: 'socialLinks',
+      title: 'Social links',
+      type: 'array',
+      group: 'footer',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'socialLink',
+          fields: [
+            defineField({
+              name: 'platform',
+              title: 'Network',
+              type: 'string',
+              options: {
+                list: [
+                  {title: 'LinkedIn', value: 'linkedin'},
+                  {title: 'Facebook', value: 'facebook'},
+                  {title: 'Instagram', value: 'instagram'},
+                  {title: 'YouTube', value: 'youtube'},
+                ],
+              },
+              validation: (rule) => rule.required(),
+            }),
+            defineField({name: 'url', title: 'Address', type: 'url', validation: (rule) => rule.required()}),
+          ],
+          preview: {select: {title: 'platform', subtitle: 'url'}},
+        }),
+      ],
+    }),
     defineField({
       name: 'footerColumns',
       title: 'Link columns',
@@ -62,7 +124,7 @@ export const siteSettings = defineType({
           type: 'object',
           name: 'footerColumn',
           fields: [
-            defineField({name: 'title', title: 'Title', type: 'string', validation: (rule) => rule.required()}),
+            defineField({name: 'title', title: 'Title', type: 'string', description: 'Not shown in the current design.'}),
             defineField({
               name: 'links',
               title: 'Links',

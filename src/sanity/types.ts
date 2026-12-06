@@ -15,6 +15,69 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: src/sanity/schema.json
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type Vision = {
+  title?: string;
+  label?: string;
+  description?: string;
+  icons?: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown; // Unable to locate the referenced type "icon.media" in schema
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "icon";
+    _key: string;
+  }>;
+};
+
+export type Intro = {
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+  title?: string;
+  description?: string;
+  list?: Array<string>;
+  button?: Button;
+  note?: string;
+};
+
+export type Configurator = {
+  title?: string;
+  resetLabel?: string;
+  locations?: Locations;
+  people?: People;
+  workflows?: Workflows;
+  summary?: Summary;
+  contact?: Contact;
+  submitLabel?: string;
+  successHeading?: string;
+  successBody?: string;
+  messages?: Messages;
+};
+
+export type Form = {
+  title?: string;
+  description?: string;
+  fullName?: FullName;
+  email?: FormEmail;
+  company?: FormCompany;
+  website?: Website;
+  details?: Details;
+  integrationTemplate?: string;
+  consent?: RichText;
+  submitLabel?: string;
+  successHeading?: string;
+  successBody?: string;
+  messages?: FormMessages;
+};
+
 export type PlateSearch = {
   placeholder?: string;
   buttonLabel?: string;
@@ -36,11 +99,110 @@ export type NewsListBlockLabels = {
   empty?: string;
 };
 
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+export type WorkflowStepImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "workflowStep.image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt: string;
+  _type: "image";
+};
+
+export type ModuleCardImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "moduleCard.image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt: string;
+  _type: "image";
+};
+
+export type SceneImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "scene.image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt: string;
+  _type: "image";
+};
+
+export type Locations = {
+  label?: string;
+  options: Array<string>;
+};
+
+export type People = {
+  label?: string;
+  options: Array<string>;
+};
+
+export type Workflows = {
+  label?: string;
+  items?: Array<{
+    title: string;
+    description?: string;
+    selected?: boolean;
+    _type: "workflowTile";
+    _key: string;
+  }>;
+};
+
+export type Summary = {
+  label?: string;
+  emptyText?: string;
+};
+
+export type Contact = {
+  email?: ContactEmail;
+  company?: Company;
+};
+
+export type ContactEmail = {
+  label?: string;
+  placeholder?: string;
+};
+
+export type Company = {
+  label?: string;
+  placeholder?: string;
+};
+
+export type Messages = {
+  required?: string;
+  invalidEmail?: string;
+  error?: string;
+};
+
+export type FullName = {
+  label?: string;
+  placeholder?: string;
+};
+
+export type FormEmail = {
+  label?: string;
+  placeholder?: string;
+};
+
+export type FormCompany = {
+  label?: string;
+  placeholder?: string;
+};
+
+export type Website = {
+  label?: string;
+  placeholder?: string;
+};
+
+export type Details = {
+  label?: string;
+  placeholder?: string;
+};
+
+export type FormMessages = {
+  required?: string;
+  invalidEmail?: string;
+  consentRequired?: string;
+  error?: string;
 };
 
 export type FeatureGridItemImage = {
@@ -398,6 +560,364 @@ export type HeroBlock = {
   anchorId?: string;
 };
 
+export type PostGridBlock = {
+  _type: "postGridBlock";
+  eyebrow?: string;
+  heading: string;
+  searchPlaceholder?: string;
+  searchLabel?: string;
+  searchButton?: string;
+  counter?: string;
+  filterLabel?: string;
+  allLabel?: string;
+  readLabel?: string;
+  emptyHeading?: string;
+  emptyText?: string;
+  clearLabel?: string;
+  theme?: "dark" | "light";
+  background?: "default" | "surface";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type LegalDocumentBlock = {
+  _type: "legalDocumentBlock";
+  eyebrow?: string;
+  heading: string;
+  lastUpdated?: string;
+  body: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h2" | "h3";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<
+      {
+        _key: string;
+      } & Link
+    >;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  theme?: "dark" | "light";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type DemoFormBlock = {
+  _type: "demoFormBlock";
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+  steps?: Array<string>;
+  form?: Form;
+  theme?: "dark" | "light";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type NextStepsBlock = {
+  _type: "nextStepsBlock";
+  heading: string;
+  body?: string;
+  label?: string;
+  items: Array<{
+    title: string;
+    body?: string;
+    _type: "nextStep";
+    _key: string;
+  }>;
+  onGlow?: boolean;
+  theme?: "dark" | "light";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type PricingSetupBlock = {
+  _type: "pricingSetupBlock";
+  eyebrow?: string;
+  heading: string;
+  intro?: Intro;
+  configurator?: Configurator;
+  theme?: "dark" | "light";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type IntegrationMarketBlock = {
+  _type: "integrationMarketBlock";
+  eyebrow?: string;
+  heading: string;
+  searchPlaceholder?: string;
+  searchLabel?: string;
+  searchInputLabel?: string;
+  requestLabel?: string;
+  requestLink?: Link;
+  marketsLabel?: string;
+  allMarkets?: string;
+  marketNames?: Array<{
+    code: string;
+    name: string;
+    _type: "marketName";
+    _key: string;
+  }>;
+  categoriesLabel?: string;
+  allCategories?: string;
+  countLabel?: string;
+  clearLabel?: string;
+  featuredTitle?: string;
+  featuredIntro?: string;
+  listTitle?: string;
+  listIntro?: string;
+  availability?: string;
+  viewLabel?: string;
+  emptyTitle?: string;
+  emptyText?: string;
+  note?: string;
+  detailNote?: string;
+  setupLabel?: string;
+  setupLink?: Link;
+  closeLabel?: string;
+  closeAriaLabel?: string;
+  partnerLabel?: string;
+  partnerTitle?: string;
+  partnerText?: string;
+  addLabel?: string;
+  addLink?: Link;
+  theme?: "dark" | "light";
+  background?: "default" | "surface";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type FaqGroupsBlock = {
+  _type: "faqGroupsBlock";
+  label?: string;
+  heading: string;
+  groups: Array<{
+    title: string;
+    questions: Array<{
+      question: string;
+      answer: string;
+      _type: "faqGroupQuestion";
+      _key: string;
+    }>;
+    _type: "faqGroup";
+    _key: string;
+  }>;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  };
+  contactTitle?: string;
+  contactBody?: string;
+  contactButton?: Button;
+  theme?: "dark" | "light";
+  background?: "default" | "surface";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type StoriesBlock = {
+  _type: "storiesBlock";
+  label?: string;
+  heading: string;
+  previousLabel: string;
+  nextLabel: string;
+  scenes: Array<{
+    label?: string;
+    description: string;
+    title?: string;
+    caption?: string;
+    image?: SceneImage;
+    _type: "scene";
+    _key: string;
+  }>;
+  vision?: Vision;
+  visionStats?: Array<{
+    value: string;
+    description?: string;
+    label?: string;
+    _type: "visionStat";
+    _key: string;
+  }>;
+  theme?: "dark" | "light";
+  background?: "default" | "surface";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type SeasonPlansBlock = {
+  _type: "seasonPlansBlock";
+  label?: string;
+  heading: string;
+  winterLabel: string;
+  summerLabel: string;
+  unit?: string;
+  plans: Array<{
+    label?: string;
+    title: string;
+    winterText?: string;
+    summerText?: string;
+    list?: Array<string>;
+    buttonLabel?: string;
+    buttonLink?: Link;
+    highlighted?: boolean;
+    badge?: string;
+    _type: "seasonPlan";
+    _key: string;
+  }>;
+  footnote?: string;
+  theme?: "dark" | "light";
+  background?: "default" | "surface";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type ModuleCarouselBlock = {
+  _type: "moduleCarouselBlock";
+  label?: string;
+  heading: string;
+  items: Array<{
+    label?: string;
+    title: string;
+    description?: string;
+    image?: ModuleCardImage;
+    meta?: string;
+    status?: string;
+    _type: "moduleCard";
+    _key: string;
+  }>;
+  previousLabel: string;
+  nextLabel: string;
+  theme?: "dark" | "light";
+  background?: "default" | "surface";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type ConnectedStackBlock = {
+  _type: "connectedStackBlock";
+  label?: string;
+  heading: string;
+  image: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  };
+  composerLabel?: string;
+  prompts?: Array<string>;
+  placeholder?: string;
+  theme?: "dark" | "light";
+  background?: "default" | "surface";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type WorkflowTabsBlock = {
+  _type: "workflowTabsBlock";
+  label?: string;
+  heading: string;
+  items?: Array<{
+    title: string;
+    description?: string;
+    image: WorkflowStepImage;
+    _type: "workflowStep";
+    _key: string;
+  }>;
+  theme?: "dark" | "light";
+  background?: "default" | "surface";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type PlatformBlock = {
+  _type: "platformBlock";
+  label?: string;
+  heading: string;
+  description?: string;
+  metrics?: Array<{
+    label: string;
+    value: string;
+    _type: "platformMetric";
+    _key: string;
+  }>;
+  showcaseImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  };
+  theme?: "dark" | "light";
+  background?: "default" | "surface";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type HeroSceneBlock = {
+  _type: "heroSceneBlock";
+  overline?: string;
+  heading: string;
+  subtitle?: string;
+  button?: Button;
+  laptopImage: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  };
+  landscapeImage: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  };
+  theme?: "dark" | "light";
+  background?: "default" | "surface";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
+export type BigCtaBlock = {
+  _type: "bigCtaBlock";
+  eyebrow?: string;
+  heading: string;
+  buttons?: Array<
+    {
+      _key: string;
+    } & Button
+  >;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  };
+  theme?: "dark" | "light";
+  background?: "default" | "surface";
+  anchorId?: string;
+  paddingTop?: "default" | "none";
+};
+
 export type PostBody = Array<
   | {
       children?: Array<{
@@ -520,6 +1040,13 @@ export type InternationalizedArrayReference = Array<
   } & InternationalizedArrayReferenceValue
 >;
 
+export type MarketplaceCategoryReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "marketplaceCategory";
+};
+
 export type SiteSettingsReference = {
   _ref: string;
   _type: "reference";
@@ -533,6 +1060,7 @@ export type InternationalizedArrayReferenceValue = {
     | PageReference
     | IntegrationReference
     | IntegrationCategoryReference
+    | MarketplaceCategoryReference
     | PostReference
     | SiteSettingsReference;
   language: string;
@@ -572,8 +1100,37 @@ export type SiteSettings = {
   secondaryLink?: NavItem;
   primaryCta?: NavItem;
   tagline?: string;
+  footerWordmark?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  };
+  footerImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  };
+  newsletter?: {
+    title?: string;
+    body?: string;
+    submitLabel?: string;
+    finePrint?: string;
+    successHeading?: string;
+  };
+  socialLinks?: Array<{
+    platform: "linkedin" | "facebook" | "instagram" | "youtube";
+    url: string;
+    _type: "socialLink";
+    _key: string;
+  }>;
   footerColumns?: Array<{
-    title: string;
+    title?: string;
     links?: Array<
       {
         _key: string;
@@ -618,9 +1175,7 @@ export type Post = {
   language?: string;
   title: string;
   slug: Slug;
-  publishedAt: string;
-  category: "productNews" | "integrations" | "company";
-  excerpt: string;
+  category: string;
   mainImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -629,8 +1184,14 @@ export type Post = {
     alt: string;
     _type: "image";
   };
-  featured?: boolean;
+  excerpt: string;
+  publishedAt: string;
+  readTime?: string;
   body?: PostBody;
+  closingCta?: BigCtaBlock;
+  backLabel?: string;
+  previousLabel?: string;
+  nextLabel?: string;
   seo?: Seo;
 };
 
@@ -647,6 +1208,7 @@ export type Integration = {
   _updatedAt: string;
   _rev: string;
   language?: string;
+  marketplace?: boolean;
   name: string;
   slug: Slug;
   shortName: string;
@@ -675,6 +1237,51 @@ export type Integration = {
     } & FaqItem
   >;
   blocks?: Array<
+    | ({
+        _key: string;
+      } & BigCtaBlock)
+    | ({
+        _key: string;
+      } & HeroSceneBlock)
+    | ({
+        _key: string;
+      } & PlatformBlock)
+    | ({
+        _key: string;
+      } & WorkflowTabsBlock)
+    | ({
+        _key: string;
+      } & ConnectedStackBlock)
+    | ({
+        _key: string;
+      } & ModuleCarouselBlock)
+    | ({
+        _key: string;
+      } & SeasonPlansBlock)
+    | ({
+        _key: string;
+      } & StoriesBlock)
+    | ({
+        _key: string;
+      } & FaqGroupsBlock)
+    | ({
+        _key: string;
+      } & IntegrationMarketBlock)
+    | ({
+        _key: string;
+      } & PricingSetupBlock)
+    | ({
+        _key: string;
+      } & NextStepsBlock)
+    | ({
+        _key: string;
+      } & DemoFormBlock)
+    | ({
+        _key: string;
+      } & LegalDocumentBlock)
+    | ({
+        _key: string;
+      } & PostGridBlock)
     | ({
         _key: string;
       } & HeroBlock)
@@ -728,6 +1335,23 @@ export type Integration = {
       } & CtaBannerBlock)
   >;
   seo?: Seo;
+  provider?: string;
+  marketCategory?: MarketplaceCategoryReference;
+  markets?: Array<string>;
+  availability?: string;
+  marketDetail?: string;
+  featured?: boolean;
+  orderRank?: string;
+};
+
+export type MarketplaceCategory = {
+  _id: string;
+  _type: "marketplaceCategory";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  language?: string;
+  title: string;
   orderRank?: string;
 };
 
@@ -754,6 +1378,51 @@ export type Page = {
   title: string;
   slug: Slug;
   blocks?: Array<
+    | ({
+        _key: string;
+      } & BigCtaBlock)
+    | ({
+        _key: string;
+      } & HeroSceneBlock)
+    | ({
+        _key: string;
+      } & PlatformBlock)
+    | ({
+        _key: string;
+      } & WorkflowTabsBlock)
+    | ({
+        _key: string;
+      } & ConnectedStackBlock)
+    | ({
+        _key: string;
+      } & ModuleCarouselBlock)
+    | ({
+        _key: string;
+      } & SeasonPlansBlock)
+    | ({
+        _key: string;
+      } & StoriesBlock)
+    | ({
+        _key: string;
+      } & FaqGroupsBlock)
+    | ({
+        _key: string;
+      } & IntegrationMarketBlock)
+    | ({
+        _key: string;
+      } & PricingSetupBlock)
+    | ({
+        _key: string;
+      } & NextStepsBlock)
+    | ({
+        _key: string;
+      } & DemoFormBlock)
+    | ({
+        _key: string;
+      } & LegalDocumentBlock)
+    | ({
+        _key: string;
+      } & PostGridBlock)
     | ({
         _key: string;
       } & HeroBlock)
@@ -907,10 +1576,31 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | SanityImageAssetReference
+  | Vision
+  | Intro
+  | Configurator
+  | Form
   | PlateSearch
   | Labels
   | NewsListBlockLabels
-  | SanityImageAssetReference
+  | WorkflowStepImage
+  | ModuleCardImage
+  | SceneImage
+  | Locations
+  | People
+  | Workflows
+  | Summary
+  | Contact
+  | ContactEmail
+  | Company
+  | Messages
+  | FullName
+  | FormEmail
+  | FormCompany
+  | Website
+  | Details
+  | FormMessages
   | FeatureGridItemImage
   | FeatureRowImage
   | CtaBannerBlock
@@ -932,6 +1622,21 @@ export type AllSanitySchemaTypes =
   | AnchorNavBlock
   | PageHeroBlock
   | HeroBlock
+  | PostGridBlock
+  | LegalDocumentBlock
+  | DemoFormBlock
+  | NextStepsBlock
+  | PricingSetupBlock
+  | IntegrationMarketBlock
+  | FaqGroupsBlock
+  | StoriesBlock
+  | SeasonPlansBlock
+  | ModuleCarouselBlock
+  | ConnectedStackBlock
+  | WorkflowTabsBlock
+  | PlatformBlock
+  | HeroSceneBlock
+  | BigCtaBlock
   | PostBody
   | RichText
   | FaqItem
@@ -943,6 +1648,7 @@ export type AllSanitySchemaTypes =
   | Link
   | TranslationMetadata
   | InternationalizedArrayReference
+  | MarketplaceCategoryReference
   | SiteSettingsReference
   | InternationalizedArrayReferenceValue
   | SiteSettings
@@ -951,6 +1657,7 @@ export type AllSanitySchemaTypes =
   | Post
   | Slug
   | Integration
+  | MarketplaceCategory
   | IntegrationCategory
   | Page
   | SanityImagePaletteSwatch
@@ -971,6 +1678,7 @@ export type TRANSLATIONS_QUERY_RESULT = Array<{
     type:
       | "integration"
       | "integrationCategory"
+      | "marketplaceCategory"
       | "page"
       | "post"
       | "siteSettings"
@@ -982,7 +1690,7 @@ export type TRANSLATIONS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/queries.ts
 // Variable: SETTINGS_QUERY
-// Query: *[_type == "siteSettings" && language == $language][0]{    siteTitle,    seo{title, description, image},    logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    logoOnLight{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    navItems[]{_key,   label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    secondaryLink{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    primaryCta{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    tagline,    footerColumns[]{_key, title, links[]{_key,   label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}}},    contact{title, lines, link{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}}},    legal{copyright, link{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}}}  }
+// Query: *[_type == "siteSettings" && language == $language][0]{    siteTitle,    seo{title, description, image},    logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    logoOnLight{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    navItems[]{_key,   label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    secondaryLink{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    primaryCta{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    tagline,    footerWordmark{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    footerImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    newsletter{title, body, submitLabel, finePrint, successHeading},    socialLinks[]{_key, platform, url},    footerColumns[]{_key, title, links[]{_key,   label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}}},    contact{title, lines, link{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}}},    legal{copyright, link{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}}}  }
 export type SETTINGS_QUERY_RESULT = {
   siteTitle: string;
   seo: {
@@ -1049,9 +1757,51 @@ export type SETTINGS_QUERY_RESULT = {
     };
   } | null;
   tagline: string | null;
+  footerWordmark: {
+    alt: string;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    asset: {
+      _id: string;
+      metadata: {
+        lqip: string | null;
+        dimensions: {
+          width: number;
+          height: number;
+        } | null;
+      } | null;
+    } | null;
+  } | null;
+  footerImage: {
+    alt: string;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    asset: {
+      _id: string;
+      metadata: {
+        lqip: string | null;
+        dimensions: {
+          width: number;
+          height: number;
+        } | null;
+      } | null;
+    } | null;
+  } | null;
+  newsletter: {
+    title: string | null;
+    body: string | null;
+    submitLabel: string | null;
+    finePrint: string | null;
+    successHeading: string | null;
+  } | null;
+  socialLinks: Array<{
+    _key: string;
+    platform: "facebook" | "instagram" | "linkedin" | "youtube";
+    url: string;
+  }> | null;
   footerColumns: Array<{
     _key: string;
-    title: string;
+    title: string | null;
     links: Array<{
       _key: string;
       label: string;
@@ -1086,7 +1836,7 @@ export type SETTINGS_QUERY_RESULT = {
 
 // Source: src/sanity/queries.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && language == $language && select(    $slug == "" => _id == *[_type == "siteSettings" && language == $language][0].homePage._ref,    slug.current == $slug  )][0]{    _id,    _type,    title,    "slug": slug.current,    "isHome": _id == *[_type == "siteSettings" && language == $language][0].homePage._ref,    seo{title, description, image, noIndex},      blocks[]{    _key,    _type,      _type == "heroBlock" => {    eyebrow,    heading,    body,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    action,    buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    plateSearch{placeholder, buttonLabel, targetUrl},    height,    theme,    anchorId  },      _type == "pageHeroBlock" => {    eyebrow,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    contactLines[]{_key, label, href},    media,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    codeMethod,    codePath,    code,    theme,    anchorId  },      _type == "anchorNavBlock" => {    items[]{_key, label, anchorId},      theme,  background,  anchorId,  paddingTop  },      _type == "productScreenBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    note,    screen,    layout,      theme,  background,  anchorId,  paddingTop  },      _type == "textMediaBlock" => {    eyebrow,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    list,    listStyle,    link{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    imagePosition,      theme,  background,  anchorId,  paddingTop  },      _type == "featureGridBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    headerLink{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]{      _key,      title,      body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},      image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},      link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}    },    variant,    source,    layout,    "related": ^.relatedItems[]->{      _id,      name,      shortDescription,      "href": select(        defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,        hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,        string($prefix) + "/integrations?category=" + category->slug.current      )    },      theme,  background,  anchorId,  paddingTop  },      _type == "featureRowsBlock" => {    heading,    rows[]{_key, title, body, image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}, link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}, linkLabel},    style,    imagePosition,      theme,  background,  anchorId,  paddingTop  },      _type == "linkListBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]{_key, label, meta, link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      theme,  background,  anchorId,  paddingTop  },      _type == "richTextBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    layout,      theme,  background,  anchorId,  paddingTop  },      _type == "imageBlock" => {    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    aspect,      theme,  background,  anchorId,  paddingTop  },      _type == "statsBlock" => {    items[]{_key, value, label},    theme,    background,    anchorId  },      _type == "logoGridBlock" => {    heading,    body,    button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]->{_id, name, logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "integrationDirectoryBlock" => {    heading,    showFilter,    "filterCategories": filterCategories[]->slug.current,    labels,    "categories": *[_type == "integrationCategory" && language == $language && defined(slug.current)] | order(orderRank) {      _id,      "value": slug.current,      title    },    "integrations": select(      count(items) > 0 => items[]->{  _id,  name,  shortName,  "category": category->slug.current,  "categoryTitle": category->title,  "accentTile": category->accentTile,  shortDescription,  status,  logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},  "href": select(    defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,    null  )},      *[_type == "integration" && language == $language && defined(slug.current)] | order(orderRank) {  _id,  name,  shortName,  "category": category->slug.current,  "categoryTitle": category->title,  "accentTile": category->accentTile,  shortDescription,  status,  logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},  "href": select(    defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,    null  )}    ),      theme,  background,  anchorId,  paddingTop  },      _type == "newsListBlock" => {    heading,    showFeatured,    showFilter,    pageSize,    labels,    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc) {  _id,  title,  "slug": slug.current,  publishedAt,  category,  excerpt,  featured,  mainImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "faqBlock" => {    heading,    source,    openFirst,    items[]{_key, question, answer[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }}},    "documentItems": ^.faq[]{_key, question, answer[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }}},      theme,  background,  anchorId,  paddingTop  },      _type == "formBlock" => {    formType,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    submitLabel,    finePrint[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    successHeading,    successBody,    errorText,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    layout,    headingLevel,      theme,  background,  anchorId,  paddingTop  },      _type == "ctaBannerBlock" => {    heading,    body,    "buttons": select(      count(buttons) > 0 => buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      defined(button) => [button{"_key": "legacy",   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}}],      []    ),    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    style,    overlayOpacity,    theme,    anchorId  }  }  }
+// Query: *[_type == "page" && language == $language && select(    $slug == "" => _id == *[_type == "siteSettings" && language == $language][0].homePage._ref,    slug.current == $slug  )][0]{    _id,    _type,    title,    "slug": slug.current,    "isHome": _id == *[_type == "siteSettings" && language == $language][0].homePage._ref,    seo{title, description, image, noIndex},      blocks[]{    _key,    _type,      _type == "heroBlock" => {    eyebrow,    heading,    body,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    action,    buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    plateSearch{placeholder, buttonLabel, targetUrl},    height,    theme,    anchorId  },      _type == "bigCtaBlock" => {    eyebrow,    heading,    buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "heroSceneBlock" => {    overline,    heading,    subtitle,    button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    laptopImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    landscapeImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "platformBlock" => {    label,    heading,    description,    metrics[]{_key, label, value},    showcaseImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "workflowTabsBlock" => {    label,    heading,    items[]{_key, title, description, image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "connectedStackBlock" => {    label,    heading,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    composerLabel,    prompts,    placeholder,      theme,  background,  anchorId,  paddingTop  },      _type == "moduleCarouselBlock" => {    label,    heading,    items[]{_key, label, title, description, meta, status, image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},    previousLabel,    nextLabel,      theme,  background,  anchorId,  paddingTop  },      _type == "seasonPlansBlock" => {    label,    heading,    winterLabel,    summerLabel,    unit,    plans[]{      _key,      label,      title,      winterText,      summerText,      list,      buttonLabel,      buttonLink{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )},      highlighted,      badge    },    footnote,      theme,  background,  anchorId,  paddingTop  },      _type == "storiesBlock" => {    label,    heading,    previousLabel,    nextLabel,    scenes[]{_key, label, title, caption, description, image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},    vision{title, label, description, icons[]{_key,   alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},    visionStats[]{_key, label, value, description},      theme,  background,  anchorId,  paddingTop  },      _type == "faqGroupsBlock" => {    label,    heading,    groups[]{_key, title, questions[]{_key, question, answer}},    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    contactTitle,    contactBody,    contactButton{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      theme,  background,  anchorId,  paddingTop  },      _type == "integrationMarketBlock" => {    eyebrow,    heading,    searchPlaceholder,    searchLabel,    searchInputLabel,    requestLabel,    requestLink{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )},    marketsLabel,    allMarkets,    marketNames[]{_key, code, name},    categoriesLabel,    allCategories,    countLabel,    clearLabel,    featuredTitle,    featuredIntro,    listTitle,    listIntro,    availability,    viewLabel,    emptyTitle,    emptyText,    note,    detailNote,    setupLabel,    setupLink{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )},    closeLabel,    closeAriaLabel,    partnerLabel,    partnerTitle,    partnerText,    addLabel,    addLink{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )},    "categories": *[_type == "marketplaceCategory" && language == $language] | order(orderRank) {      _id,      title    },    "connections": *[_type == "integration" && language == $language && marketplace == true] | order(orderRank) {      _id,      name,      provider,      shortDescription,      marketDetail,      featured,      availability,      markets,      "categoryId": marketCategory._ref,      logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}    },      theme,  background,  anchorId,  paddingTop  },      _type == "pricingSetupBlock" => {    eyebrow,    heading,    intro{      eyebrow,      heading,      body,      title,      description,      list,      button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      note    },    configurator{      title,      resetLabel,      locations{label, options},      people{label, options},      workflows{label, items[]{_key, title, description, selected}},      summary{label, emptyText},      contact{email{label, placeholder}, company{label, placeholder}},      submitLabel,      successHeading,      successBody,      messages{required, invalidEmail, error}    },      theme,  background,  anchorId,  paddingTop  },      _type == "nextStepsBlock" => {    heading,    body,    label,    onGlow,    items[]{_key, title, body},      theme,  background,  anchorId,  paddingTop  },      _type == "demoFormBlock" => {    eyebrow,    heading,    body,    steps,    form{      title,      description,      fullName{label, placeholder},      email{label, placeholder},      company{label, placeholder},      website{label, placeholder},      details{label, placeholder},      integrationTemplate,      consent[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},      submitLabel,      successHeading,      successBody,      messages{required, invalidEmail, consentRequired, error}    },      theme,  background,  anchorId,  paddingTop  },      _type == "legalDocumentBlock" => {    eyebrow,    heading,    lastUpdated,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},      theme,  background,  anchorId,  paddingTop  },      _type == "postGridBlock" => {    eyebrow,    heading,    searchPlaceholder,    searchLabel,    searchButton,    counter,    filterLabel,    allLabel,    readLabel,    emptyHeading,    emptyText,    clearLabel,    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc, _id asc){      _id,      title,      category,      excerpt,      "href": string($prefix) + "/blog/" + slug.current,      mainImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}    },      theme,  background,  anchorId,  paddingTop  },      _type == "pageHeroBlock" => {    eyebrow,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    contactLines[]{_key, label, href},    media,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    codeMethod,    codePath,    code,    theme,    anchorId  },      _type == "anchorNavBlock" => {    items[]{_key, label, anchorId},      theme,  background,  anchorId,  paddingTop  },      _type == "productScreenBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    note,    screen,    layout,      theme,  background,  anchorId,  paddingTop  },      _type == "textMediaBlock" => {    eyebrow,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    list,    listStyle,    link{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    imagePosition,      theme,  background,  anchorId,  paddingTop  },      _type == "featureGridBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    headerLink{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]{      _key,      title,      body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},      image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},      link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}    },    variant,    source,    layout,    "related": ^.relatedItems[]->{      _id,      name,      shortDescription,      "href": select(        defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,        hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,        string($prefix) + "/integrations?category=" + category->slug.current      )    },      theme,  background,  anchorId,  paddingTop  },      _type == "featureRowsBlock" => {    heading,    rows[]{_key, title, body, image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}, link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}, linkLabel},    style,    imagePosition,      theme,  background,  anchorId,  paddingTop  },      _type == "linkListBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]{_key, label, meta, link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      theme,  background,  anchorId,  paddingTop  },      _type == "richTextBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    layout,      theme,  background,  anchorId,  paddingTop  },      _type == "imageBlock" => {    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    aspect,      theme,  background,  anchorId,  paddingTop  },      _type == "statsBlock" => {    items[]{_key, value, label},    theme,    background,    anchorId  },      _type == "logoGridBlock" => {    heading,    body,    button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]->{_id, name, logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "integrationDirectoryBlock" => {    heading,    showFilter,    "filterCategories": filterCategories[]->slug.current,    labels,    "categories": *[_type == "integrationCategory" && language == $language && defined(slug.current)] | order(orderRank) {      _id,      "value": slug.current,      title    },    "integrations": select(      count(items) > 0 => items[]->{  _id,  name,  shortName,  "category": category->slug.current,  "categoryTitle": category->title,  "accentTile": category->accentTile,  shortDescription,  status,  logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},  "href": select(    defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,    null  )},      *[_type == "integration" && language == $language && defined(slug.current)] | order(orderRank) {  _id,  name,  shortName,  "category": category->slug.current,  "categoryTitle": category->title,  "accentTile": category->accentTile,  shortDescription,  status,  logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},  "href": select(    defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,    null  )}    ),      theme,  background,  anchorId,  paddingTop  },      _type == "newsListBlock" => {    heading,    showFeatured,    showFilter,    pageSize,    labels,    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc) {  _id,  title,  "slug": slug.current,  publishedAt,  category,  excerpt,  featured,  mainImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "faqBlock" => {    heading,    source,    openFirst,    items[]{_key, question, answer[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }}},    "documentItems": ^.faq[]{_key, question, answer[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }}},      theme,  background,  anchorId,  paddingTop  },      _type == "formBlock" => {    formType,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    submitLabel,    finePrint[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    successHeading,    successBody,    errorText,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    layout,    headingLevel,      theme,  background,  anchorId,  paddingTop  },      _type == "ctaBannerBlock" => {    heading,    body,    "buttons": select(      count(buttons) > 0 => buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      defined(button) => [button{"_key": "legacy",   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}}],      []    ),    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    style,    overlayOpacity,    theme,    anchorId  }  }  }
 export type PAGE_QUERY_RESULT = {
   _id: string;
   _type: "page";
@@ -1118,6 +1868,68 @@ export type PAGE_QUERY_RESULT = {
         background: "default" | "surface" | null;
         anchorId: string | null;
         paddingTop: null;
+      }
+    | {
+        _key: string;
+        _type: "bigCtaBlock";
+        eyebrow: string | null;
+        heading: string;
+        buttons: Array<{
+          _key: string;
+          label: string;
+          variant: "outline" | "primary" | null;
+          link: {
+            openInNewTab: boolean | null;
+            href: string | null;
+          };
+        }> | null;
+        image: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        } | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "connectedStackBlock";
+        label: string | null;
+        heading: string;
+        image: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        };
+        composerLabel: string | null;
+        prompts: Array<string> | null;
+        placeholder: string | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
       }
     | {
         _key: string;
@@ -1167,6 +1979,75 @@ export type PAGE_QUERY_RESULT = {
       }
     | {
         _key: string;
+        _type: "demoFormBlock";
+        eyebrow: string | null;
+        heading: string | null;
+        body: string | null;
+        steps: Array<string> | null;
+        form: {
+          title: string | null;
+          description: string | null;
+          fullName: {
+            label: string | null;
+            placeholder: string | null;
+          } | null;
+          email: {
+            label: string | null;
+            placeholder: string | null;
+          } | null;
+          company: {
+            label: string | null;
+            placeholder: string | null;
+          } | null;
+          website: {
+            label: string | null;
+            placeholder: string | null;
+          } | null;
+          details: {
+            label: string | null;
+            placeholder: string | null;
+          } | null;
+          integrationTemplate: string | null;
+          consent: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: never;
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              linkType: "external" | "internal";
+              page?: IntegrationReference | PageReference | PostReference;
+              anchor?: string;
+              url?: string;
+              openInNewTab: boolean | null;
+              href: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          submitLabel: string | null;
+          successHeading: string | null;
+          successBody: string | null;
+          messages: {
+            required: string | null;
+            invalidEmail: string | null;
+            consentRequired: string | null;
+            error: string | null;
+          } | null;
+        } | null;
+        theme: "dark" | "light" | null;
+        background: null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
         _type: "faqBlock";
         heading: string | null;
         source: "custom" | "document" | null;
@@ -1199,6 +2080,50 @@ export type PAGE_QUERY_RESULT = {
           }>;
         }> | null;
         documentItems: null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "faqGroupsBlock";
+        label: string | null;
+        heading: string;
+        groups: Array<{
+          _key: string;
+          title: string;
+          questions: Array<{
+            _key: string;
+            question: string;
+            answer: string;
+          }>;
+        }>;
+        image: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        } | null;
+        contactTitle: string | null;
+        contactBody: string | null;
+        contactButton: {
+          label: string;
+          variant: "outline" | "primary" | null;
+          link: {
+            openInNewTab: boolean | null;
+            href: string | null;
+          };
+        } | null;
         theme: "dark" | "light" | null;
         background: "default" | "surface" | null;
         anchorId: string | null;
@@ -1448,6 +2373,55 @@ export type PAGE_QUERY_RESULT = {
       }
     | {
         _key: string;
+        _type: "heroSceneBlock";
+        overline: string | null;
+        heading: string;
+        subtitle: string | null;
+        button: {
+          label: string;
+          variant: "outline" | "primary" | null;
+          link: {
+            openInNewTab: boolean | null;
+            href: string | null;
+          };
+        } | null;
+        laptopImage: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        };
+        landscapeImage: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        };
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
         _type: "imageBlock";
         image: {
           alt: string;
@@ -1510,6 +2484,124 @@ export type PAGE_QUERY_RESULT = {
         }> | null;
         theme: "dark" | "light" | null;
         background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "integrationMarketBlock";
+        eyebrow: string | null;
+        heading: string;
+        searchPlaceholder: string | null;
+        searchLabel: string | null;
+        searchInputLabel: string | null;
+        requestLabel: string | null;
+        requestLink: {
+          openInNewTab: boolean | null;
+          href: string | null;
+        } | null;
+        marketsLabel: string | null;
+        allMarkets: string | null;
+        marketNames: Array<{
+          _key: string;
+          code: string;
+          name: string;
+        }> | null;
+        categoriesLabel: string | null;
+        allCategories: string | null;
+        countLabel: string | null;
+        clearLabel: string | null;
+        featuredTitle: string | null;
+        featuredIntro: string | null;
+        listTitle: string | null;
+        listIntro: string | null;
+        availability: string | null;
+        viewLabel: string | null;
+        emptyTitle: string | null;
+        emptyText: string | null;
+        note: string | null;
+        detailNote: string | null;
+        setupLabel: string | null;
+        setupLink: {
+          openInNewTab: boolean | null;
+          href: string | null;
+        } | null;
+        closeLabel: string | null;
+        closeAriaLabel: string | null;
+        partnerLabel: string | null;
+        partnerTitle: string | null;
+        partnerText: string | null;
+        addLabel: string | null;
+        addLink: {
+          openInNewTab: boolean | null;
+          href: string | null;
+        } | null;
+        categories: Array<{
+          _id: string;
+          title: string;
+        }>;
+        connections: Array<{
+          _id: string;
+          name: string;
+          provider: string | null;
+          shortDescription: string | null;
+          marketDetail: string | null;
+          featured: boolean | null;
+          availability: string | null;
+          markets: Array<string> | null;
+          categoryId: string | null;
+          logo: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          } | null;
+        }>;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "legalDocumentBlock";
+        eyebrow: string | null;
+        heading: string;
+        lastUpdated: string | null;
+        body: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "h2" | "h3" | "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            linkType: "external" | "internal";
+            page?: IntegrationReference | PageReference | PostReference;
+            anchor?: string;
+            url?: string;
+            openInNewTab: boolean | null;
+            href: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }>;
+        theme: "dark" | "light" | null;
+        background: null;
         anchorId: string | null;
         paddingTop: "default" | "none" | null;
       }
@@ -1601,6 +2693,41 @@ export type PAGE_QUERY_RESULT = {
       }
     | {
         _key: string;
+        _type: "moduleCarouselBlock";
+        label: string | null;
+        heading: string;
+        items: Array<{
+          _key: string;
+          label: string | null;
+          title: string;
+          description: string | null;
+          meta: string | null;
+          status: string | null;
+          image: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          } | null;
+        }>;
+        previousLabel: string;
+        nextLabel: string;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
         _type: "newsListBlock";
         heading: string | null;
         showFeatured: boolean | null;
@@ -1612,9 +2739,9 @@ export type PAGE_QUERY_RESULT = {
           title: string;
           slug: string;
           publishedAt: string;
-          category: "company" | "integrations" | "productNews";
+          category: string;
           excerpt: string;
-          featured: boolean | null;
+          featured: null;
           mainImage: {
             alt: string;
             hotspot: SanityImageHotspot | null;
@@ -1633,6 +2760,23 @@ export type PAGE_QUERY_RESULT = {
         }>;
         theme: "dark" | "light" | null;
         background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "nextStepsBlock";
+        heading: string;
+        body: string | null;
+        label: string | null;
+        onGlow: boolean | null;
+        items: Array<{
+          _key: string;
+          title: string;
+          body: string | null;
+        }>;
+        theme: "dark" | "light" | null;
+        background: null;
         anchorId: string | null;
         paddingTop: "default" | "none" | null;
       }
@@ -1699,6 +2843,149 @@ export type PAGE_QUERY_RESULT = {
         code: string | null;
         theme: "dark" | "light" | null;
         anchorId: string | null;
+      }
+    | {
+        _key: string;
+        _type: "platformBlock";
+        label: string | null;
+        heading: string;
+        description: string | null;
+        metrics: Array<{
+          _key: string;
+          label: string;
+          value: string;
+        }> | null;
+        showcaseImage: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        } | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "postGridBlock";
+        eyebrow: string | null;
+        heading: string;
+        searchPlaceholder: string | null;
+        searchLabel: string | null;
+        searchButton: string | null;
+        counter: string | null;
+        filterLabel: string | null;
+        allLabel: string | null;
+        readLabel: string | null;
+        emptyHeading: string | null;
+        emptyText: string | null;
+        clearLabel: string | null;
+        posts: Array<{
+          _id: string;
+          title: string;
+          category: string;
+          excerpt: string;
+          href: string | null;
+          mainImage: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          } | null;
+        }>;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "pricingSetupBlock";
+        eyebrow: string | null;
+        heading: string;
+        intro: {
+          eyebrow: string | null;
+          heading: string | null;
+          body: string | null;
+          title: string | null;
+          description: string | null;
+          list: Array<string> | null;
+          button: {
+            label: string;
+            variant: "outline" | "primary" | null;
+            link: {
+              openInNewTab: boolean | null;
+              href: string | null;
+            };
+          } | null;
+          note: string | null;
+        } | null;
+        configurator: {
+          title: string | null;
+          resetLabel: string | null;
+          locations: {
+            label: string | null;
+            options: Array<string>;
+          } | null;
+          people: {
+            label: string | null;
+            options: Array<string>;
+          } | null;
+          workflows: {
+            label: string | null;
+            items: Array<{
+              _key: string;
+              title: string;
+              description: string | null;
+              selected: boolean | null;
+            }> | null;
+          } | null;
+          summary: {
+            label: string | null;
+            emptyText: string | null;
+          } | null;
+          contact: {
+            email: {
+              label: string | null;
+              placeholder: string | null;
+            } | null;
+            company: {
+              label: string | null;
+              placeholder: string | null;
+            } | null;
+          } | null;
+          submitLabel: string | null;
+          successHeading: string | null;
+          successBody: string | null;
+          messages: {
+            required: string | null;
+            invalidEmail: string | null;
+            error: string | null;
+          } | null;
+        } | null;
+        theme: "dark" | "light" | null;
+        background: null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
       }
     | {
         _key: string;
@@ -1770,6 +3057,35 @@ export type PAGE_QUERY_RESULT = {
       }
     | {
         _key: string;
+        _type: "seasonPlansBlock";
+        label: string | null;
+        heading: string;
+        winterLabel: string;
+        summerLabel: string;
+        unit: string | null;
+        plans: Array<{
+          _key: string;
+          label: string | null;
+          title: string;
+          winterText: string | null;
+          summerText: string | null;
+          list: Array<string> | null;
+          buttonLabel: string | null;
+          buttonLink: {
+            openInNewTab: boolean | null;
+            href: string | null;
+          } | null;
+          highlighted: boolean | null;
+          badge: string | null;
+        }>;
+        footnote: string | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
         _type: "statsBlock";
         items: Array<{
           _key: string;
@@ -1779,6 +3095,67 @@ export type PAGE_QUERY_RESULT = {
         theme: "dark" | "light" | null;
         background: "default" | "surface" | null;
         anchorId: string | null;
+      }
+    | {
+        _key: string;
+        _type: "storiesBlock";
+        label: string | null;
+        heading: string;
+        previousLabel: string;
+        nextLabel: string;
+        scenes: Array<{
+          _key: string;
+          label: string | null;
+          title: string | null;
+          caption: string | null;
+          description: string;
+          image: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          } | null;
+        }>;
+        vision: {
+          title: string | null;
+          label: string | null;
+          description: string | null;
+          icons: Array<{
+            _key: string;
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          }> | null;
+        } | null;
+        visionStats: Array<{
+          _key: string;
+          label: string | null;
+          value: string;
+          description: string | null;
+        }> | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
       }
     | {
         _key: string;
@@ -1838,6 +3215,36 @@ export type PAGE_QUERY_RESULT = {
         anchorId: string | null;
         paddingTop: "default" | "none" | null;
       }
+    | {
+        _key: string;
+        _type: "workflowTabsBlock";
+        label: string | null;
+        heading: string;
+        items: Array<{
+          _key: string;
+          title: string;
+          description: string | null;
+          image: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          };
+        }> | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
   > | null;
 } | null;
 
@@ -1850,7 +3257,7 @@ export type PAGE_SLUGS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/queries.ts
 // Variable: INTEGRATION_QUERY
-// Query: *[_type == "integration" && language == $language && slug.current == $slug && hasDetailPage == true][0]{    _id,    _type,    name,    "slug": slug.current,    kind,    "category": category->slug.current,    "categoryTitle": category->title,    shortDescription,    seo{title, description, image, noIndex},      blocks[]{    _key,    _type,      _type == "heroBlock" => {    eyebrow,    heading,    body,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    action,    buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    plateSearch{placeholder, buttonLabel, targetUrl},    height,    theme,    anchorId  },      _type == "pageHeroBlock" => {    eyebrow,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    contactLines[]{_key, label, href},    media,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    codeMethod,    codePath,    code,    theme,    anchorId  },      _type == "anchorNavBlock" => {    items[]{_key, label, anchorId},      theme,  background,  anchorId,  paddingTop  },      _type == "productScreenBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    note,    screen,    layout,      theme,  background,  anchorId,  paddingTop  },      _type == "textMediaBlock" => {    eyebrow,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    list,    listStyle,    link{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    imagePosition,      theme,  background,  anchorId,  paddingTop  },      _type == "featureGridBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    headerLink{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]{      _key,      title,      body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},      image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},      link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}    },    variant,    source,    layout,    "related": ^.relatedItems[]->{      _id,      name,      shortDescription,      "href": select(        defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,        hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,        string($prefix) + "/integrations?category=" + category->slug.current      )    },      theme,  background,  anchorId,  paddingTop  },      _type == "featureRowsBlock" => {    heading,    rows[]{_key, title, body, image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}, link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}, linkLabel},    style,    imagePosition,      theme,  background,  anchorId,  paddingTop  },      _type == "linkListBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]{_key, label, meta, link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      theme,  background,  anchorId,  paddingTop  },      _type == "richTextBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    layout,      theme,  background,  anchorId,  paddingTop  },      _type == "imageBlock" => {    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    aspect,      theme,  background,  anchorId,  paddingTop  },      _type == "statsBlock" => {    items[]{_key, value, label},    theme,    background,    anchorId  },      _type == "logoGridBlock" => {    heading,    body,    button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]->{_id, name, logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "integrationDirectoryBlock" => {    heading,    showFilter,    "filterCategories": filterCategories[]->slug.current,    labels,    "categories": *[_type == "integrationCategory" && language == $language && defined(slug.current)] | order(orderRank) {      _id,      "value": slug.current,      title    },    "integrations": select(      count(items) > 0 => items[]->{  _id,  name,  shortName,  "category": category->slug.current,  "categoryTitle": category->title,  "accentTile": category->accentTile,  shortDescription,  status,  logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},  "href": select(    defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,    null  )},      *[_type == "integration" && language == $language && defined(slug.current)] | order(orderRank) {  _id,  name,  shortName,  "category": category->slug.current,  "categoryTitle": category->title,  "accentTile": category->accentTile,  shortDescription,  status,  logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},  "href": select(    defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,    null  )}    ),      theme,  background,  anchorId,  paddingTop  },      _type == "newsListBlock" => {    heading,    showFeatured,    showFilter,    pageSize,    labels,    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc) {  _id,  title,  "slug": slug.current,  publishedAt,  category,  excerpt,  featured,  mainImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "faqBlock" => {    heading,    source,    openFirst,    items[]{_key, question, answer[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }}},    "documentItems": ^.faq[]{_key, question, answer[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }}},      theme,  background,  anchorId,  paddingTop  },      _type == "formBlock" => {    formType,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    submitLabel,    finePrint[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    successHeading,    successBody,    errorText,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    layout,    headingLevel,      theme,  background,  anchorId,  paddingTop  },      _type == "ctaBannerBlock" => {    heading,    body,    "buttons": select(      count(buttons) > 0 => buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      defined(button) => [button{"_key": "legacy",   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}}],      []    ),    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    style,    overlayOpacity,    theme,    anchorId  }  }  }
+// Query: *[_type == "integration" && language == $language && slug.current == $slug && hasDetailPage == true][0]{    _id,    _type,    name,    "slug": slug.current,    kind,    "category": category->slug.current,    "categoryTitle": category->title,    shortDescription,    seo{title, description, image, noIndex},      blocks[]{    _key,    _type,      _type == "heroBlock" => {    eyebrow,    heading,    body,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    action,    buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    plateSearch{placeholder, buttonLabel, targetUrl},    height,    theme,    anchorId  },      _type == "bigCtaBlock" => {    eyebrow,    heading,    buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "heroSceneBlock" => {    overline,    heading,    subtitle,    button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    laptopImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    landscapeImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "platformBlock" => {    label,    heading,    description,    metrics[]{_key, label, value},    showcaseImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "workflowTabsBlock" => {    label,    heading,    items[]{_key, title, description, image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "connectedStackBlock" => {    label,    heading,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    composerLabel,    prompts,    placeholder,      theme,  background,  anchorId,  paddingTop  },      _type == "moduleCarouselBlock" => {    label,    heading,    items[]{_key, label, title, description, meta, status, image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},    previousLabel,    nextLabel,      theme,  background,  anchorId,  paddingTop  },      _type == "seasonPlansBlock" => {    label,    heading,    winterLabel,    summerLabel,    unit,    plans[]{      _key,      label,      title,      winterText,      summerText,      list,      buttonLabel,      buttonLink{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )},      highlighted,      badge    },    footnote,      theme,  background,  anchorId,  paddingTop  },      _type == "storiesBlock" => {    label,    heading,    previousLabel,    nextLabel,    scenes[]{_key, label, title, caption, description, image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},    vision{title, label, description, icons[]{_key,   alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},    visionStats[]{_key, label, value, description},      theme,  background,  anchorId,  paddingTop  },      _type == "faqGroupsBlock" => {    label,    heading,    groups[]{_key, title, questions[]{_key, question, answer}},    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    contactTitle,    contactBody,    contactButton{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      theme,  background,  anchorId,  paddingTop  },      _type == "integrationMarketBlock" => {    eyebrow,    heading,    searchPlaceholder,    searchLabel,    searchInputLabel,    requestLabel,    requestLink{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )},    marketsLabel,    allMarkets,    marketNames[]{_key, code, name},    categoriesLabel,    allCategories,    countLabel,    clearLabel,    featuredTitle,    featuredIntro,    listTitle,    listIntro,    availability,    viewLabel,    emptyTitle,    emptyText,    note,    detailNote,    setupLabel,    setupLink{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )},    closeLabel,    closeAriaLabel,    partnerLabel,    partnerTitle,    partnerText,    addLabel,    addLink{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )},    "categories": *[_type == "marketplaceCategory" && language == $language] | order(orderRank) {      _id,      title    },    "connections": *[_type == "integration" && language == $language && marketplace == true] | order(orderRank) {      _id,      name,      provider,      shortDescription,      marketDetail,      featured,      availability,      markets,      "categoryId": marketCategory._ref,      logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}    },      theme,  background,  anchorId,  paddingTop  },      _type == "pricingSetupBlock" => {    eyebrow,    heading,    intro{      eyebrow,      heading,      body,      title,      description,      list,      button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      note    },    configurator{      title,      resetLabel,      locations{label, options},      people{label, options},      workflows{label, items[]{_key, title, description, selected}},      summary{label, emptyText},      contact{email{label, placeholder}, company{label, placeholder}},      submitLabel,      successHeading,      successBody,      messages{required, invalidEmail, error}    },      theme,  background,  anchorId,  paddingTop  },      _type == "nextStepsBlock" => {    heading,    body,    label,    onGlow,    items[]{_key, title, body},      theme,  background,  anchorId,  paddingTop  },      _type == "demoFormBlock" => {    eyebrow,    heading,    body,    steps,    form{      title,      description,      fullName{label, placeholder},      email{label, placeholder},      company{label, placeholder},      website{label, placeholder},      details{label, placeholder},      integrationTemplate,      consent[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},      submitLabel,      successHeading,      successBody,      messages{required, invalidEmail, consentRequired, error}    },      theme,  background,  anchorId,  paddingTop  },      _type == "legalDocumentBlock" => {    eyebrow,    heading,    lastUpdated,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},      theme,  background,  anchorId,  paddingTop  },      _type == "postGridBlock" => {    eyebrow,    heading,    searchPlaceholder,    searchLabel,    searchButton,    counter,    filterLabel,    allLabel,    readLabel,    emptyHeading,    emptyText,    clearLabel,    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc, _id asc){      _id,      title,      category,      excerpt,      "href": string($prefix) + "/blog/" + slug.current,      mainImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}    },      theme,  background,  anchorId,  paddingTop  },      _type == "pageHeroBlock" => {    eyebrow,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    contactLines[]{_key, label, href},    media,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    codeMethod,    codePath,    code,    theme,    anchorId  },      _type == "anchorNavBlock" => {    items[]{_key, label, anchorId},      theme,  background,  anchorId,  paddingTop  },      _type == "productScreenBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    note,    screen,    layout,      theme,  background,  anchorId,  paddingTop  },      _type == "textMediaBlock" => {    eyebrow,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    list,    listStyle,    link{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    imagePosition,      theme,  background,  anchorId,  paddingTop  },      _type == "featureGridBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    headerLink{  label,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]{      _key,      title,      body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},      image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},      link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}    },    variant,    source,    layout,    "related": ^.relatedItems[]->{      _id,      name,      shortDescription,      "href": select(        defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,        hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,        string($prefix) + "/integrations?category=" + category->slug.current      )    },      theme,  background,  anchorId,  paddingTop  },      _type == "featureRowsBlock" => {    heading,    rows[]{_key, title, body, image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}, link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}, linkLabel},    style,    imagePosition,      theme,  background,  anchorId,  paddingTop  },      _type == "linkListBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]{_key, label, meta, link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      theme,  background,  anchorId,  paddingTop  },      _type == "richTextBlock" => {    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    layout,      theme,  background,  anchorId,  paddingTop  },      _type == "imageBlock" => {    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    aspect,      theme,  background,  anchorId,  paddingTop  },      _type == "statsBlock" => {    items[]{_key, value, label},    theme,    background,    anchorId  },      _type == "logoGridBlock" => {    heading,    body,    button{  label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    items[]->{_id, name, logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "integrationDirectoryBlock" => {    heading,    showFilter,    "filterCategories": filterCategories[]->slug.current,    labels,    "categories": *[_type == "integrationCategory" && language == $language && defined(slug.current)] | order(orderRank) {      _id,      "value": slug.current,      title    },    "integrations": select(      count(items) > 0 => items[]->{  _id,  name,  shortName,  "category": category->slug.current,  "categoryTitle": category->title,  "accentTile": category->accentTile,  shortDescription,  status,  logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},  "href": select(    defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,    null  )},      *[_type == "integration" && language == $language && defined(slug.current)] | order(orderRank) {  _id,  name,  shortName,  "category": category->slug.current,  "categoryTitle": category->title,  "accentTile": category->accentTile,  shortDescription,  status,  logo{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},  "href": select(    defined(linkOverride.linkType) => linkOverride{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}.href,    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,    null  )}    ),      theme,  background,  anchorId,  paddingTop  },      _type == "newsListBlock" => {    heading,    showFeatured,    showFilter,    pageSize,    labels,    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc) {  _id,  title,  "slug": slug.current,  publishedAt,  category,  excerpt,  featured,  mainImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}},      theme,  background,  anchorId,  paddingTop  },      _type == "faqBlock" => {    heading,    source,    openFirst,    items[]{_key, question, answer[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }}},    "documentItems": ^.faq[]{_key, question, answer[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }}},      theme,  background,  anchorId,  paddingTop  },      _type == "formBlock" => {    formType,    heading,    body[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    submitLabel,    finePrint[]{  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},    successHeading,    successBody,    errorText,    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    layout,    headingLevel,      theme,  background,  anchorId,  paddingTop  },      _type == "ctaBannerBlock" => {    heading,    body,    "buttons": select(      count(buttons) > 0 => buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},      defined(button) => [button{"_key": "legacy",   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}}],      []    ),    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    style,    overlayOpacity,    theme,    anchorId  }  }  }
 export type INTEGRATION_QUERY_RESULT = {
   _id: string;
   _type: "integration";
@@ -1885,6 +3292,68 @@ export type INTEGRATION_QUERY_RESULT = {
         background: "default" | "surface" | null;
         anchorId: string | null;
         paddingTop: null;
+      }
+    | {
+        _key: string;
+        _type: "bigCtaBlock";
+        eyebrow: string | null;
+        heading: string;
+        buttons: Array<{
+          _key: string;
+          label: string;
+          variant: "outline" | "primary" | null;
+          link: {
+            openInNewTab: boolean | null;
+            href: string | null;
+          };
+        }> | null;
+        image: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        } | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "connectedStackBlock";
+        label: string | null;
+        heading: string;
+        image: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        };
+        composerLabel: string | null;
+        prompts: Array<string> | null;
+        placeholder: string | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
       }
     | {
         _key: string;
@@ -1931,6 +3400,75 @@ export type INTEGRATION_QUERY_RESULT = {
         overlayOpacity: number | null;
         theme: "dark" | "light" | null;
         anchorId: string | null;
+      }
+    | {
+        _key: string;
+        _type: "demoFormBlock";
+        eyebrow: string | null;
+        heading: string | null;
+        body: string | null;
+        steps: Array<string> | null;
+        form: {
+          title: string | null;
+          description: string | null;
+          fullName: {
+            label: string | null;
+            placeholder: string | null;
+          } | null;
+          email: {
+            label: string | null;
+            placeholder: string | null;
+          } | null;
+          company: {
+            label: string | null;
+            placeholder: string | null;
+          } | null;
+          website: {
+            label: string | null;
+            placeholder: string | null;
+          } | null;
+          details: {
+            label: string | null;
+            placeholder: string | null;
+          } | null;
+          integrationTemplate: string | null;
+          consent: Array<{
+            children?: Array<{
+              marks?: Array<string>;
+              text?: string;
+              _type: "span";
+              _key: string;
+            }>;
+            style?: "normal";
+            listItem?: never;
+            markDefs: Array<{
+              _key: string;
+              _type: "link";
+              linkType: "external" | "internal";
+              page?: IntegrationReference | PageReference | PostReference;
+              anchor?: string;
+              url?: string;
+              openInNewTab: boolean | null;
+              href: string | null;
+            }> | null;
+            level?: number;
+            _type: "block";
+            _key: string;
+          }> | null;
+          submitLabel: string | null;
+          successHeading: string | null;
+          successBody: string | null;
+          messages: {
+            required: string | null;
+            invalidEmail: string | null;
+            consentRequired: string | null;
+            error: string | null;
+          } | null;
+        } | null;
+        theme: "dark" | "light" | null;
+        background: null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
       }
     | {
         _key: string;
@@ -1992,6 +3530,50 @@ export type INTEGRATION_QUERY_RESULT = {
             _key: string;
           }>;
         }> | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "faqGroupsBlock";
+        label: string | null;
+        heading: string;
+        groups: Array<{
+          _key: string;
+          title: string;
+          questions: Array<{
+            _key: string;
+            question: string;
+            answer: string;
+          }>;
+        }>;
+        image: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        } | null;
+        contactTitle: string | null;
+        contactBody: string | null;
+        contactButton: {
+          label: string;
+          variant: "outline" | "primary" | null;
+          link: {
+            openInNewTab: boolean | null;
+            href: string | null;
+          };
+        } | null;
         theme: "dark" | "light" | null;
         background: "default" | "surface" | null;
         anchorId: string | null;
@@ -2246,6 +3828,55 @@ export type INTEGRATION_QUERY_RESULT = {
       }
     | {
         _key: string;
+        _type: "heroSceneBlock";
+        overline: string | null;
+        heading: string;
+        subtitle: string | null;
+        button: {
+          label: string;
+          variant: "outline" | "primary" | null;
+          link: {
+            openInNewTab: boolean | null;
+            href: string | null;
+          };
+        } | null;
+        laptopImage: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        };
+        landscapeImage: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        };
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
         _type: "imageBlock";
         image: {
           alt: string;
@@ -2308,6 +3939,124 @@ export type INTEGRATION_QUERY_RESULT = {
         }> | null;
         theme: "dark" | "light" | null;
         background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "integrationMarketBlock";
+        eyebrow: string | null;
+        heading: string;
+        searchPlaceholder: string | null;
+        searchLabel: string | null;
+        searchInputLabel: string | null;
+        requestLabel: string | null;
+        requestLink: {
+          openInNewTab: boolean | null;
+          href: string | null;
+        } | null;
+        marketsLabel: string | null;
+        allMarkets: string | null;
+        marketNames: Array<{
+          _key: string;
+          code: string;
+          name: string;
+        }> | null;
+        categoriesLabel: string | null;
+        allCategories: string | null;
+        countLabel: string | null;
+        clearLabel: string | null;
+        featuredTitle: string | null;
+        featuredIntro: string | null;
+        listTitle: string | null;
+        listIntro: string | null;
+        availability: string | null;
+        viewLabel: string | null;
+        emptyTitle: string | null;
+        emptyText: string | null;
+        note: string | null;
+        detailNote: string | null;
+        setupLabel: string | null;
+        setupLink: {
+          openInNewTab: boolean | null;
+          href: string | null;
+        } | null;
+        closeLabel: string | null;
+        closeAriaLabel: string | null;
+        partnerLabel: string | null;
+        partnerTitle: string | null;
+        partnerText: string | null;
+        addLabel: string | null;
+        addLink: {
+          openInNewTab: boolean | null;
+          href: string | null;
+        } | null;
+        categories: Array<{
+          _id: string;
+          title: string;
+        }>;
+        connections: Array<{
+          _id: string;
+          name: string;
+          provider: string | null;
+          shortDescription: string | null;
+          marketDetail: string | null;
+          featured: boolean | null;
+          availability: string | null;
+          markets: Array<string> | null;
+          categoryId: string | null;
+          logo: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          } | null;
+        }>;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "legalDocumentBlock";
+        eyebrow: string | null;
+        heading: string;
+        lastUpdated: string | null;
+        body: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "h2" | "h3" | "normal";
+          listItem?: "bullet" | "number";
+          markDefs: Array<{
+            _key: string;
+            _type: "link";
+            linkType: "external" | "internal";
+            page?: IntegrationReference | PageReference | PostReference;
+            anchor?: string;
+            url?: string;
+            openInNewTab: boolean | null;
+            href: string | null;
+          }> | null;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }>;
+        theme: "dark" | "light" | null;
+        background: null;
         anchorId: string | null;
         paddingTop: "default" | "none" | null;
       }
@@ -2399,6 +4148,41 @@ export type INTEGRATION_QUERY_RESULT = {
       }
     | {
         _key: string;
+        _type: "moduleCarouselBlock";
+        label: string | null;
+        heading: string;
+        items: Array<{
+          _key: string;
+          label: string | null;
+          title: string;
+          description: string | null;
+          meta: string | null;
+          status: string | null;
+          image: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          } | null;
+        }>;
+        previousLabel: string;
+        nextLabel: string;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
         _type: "newsListBlock";
         heading: string | null;
         showFeatured: boolean | null;
@@ -2410,9 +4194,9 @@ export type INTEGRATION_QUERY_RESULT = {
           title: string;
           slug: string;
           publishedAt: string;
-          category: "company" | "integrations" | "productNews";
+          category: string;
           excerpt: string;
-          featured: boolean | null;
+          featured: null;
           mainImage: {
             alt: string;
             hotspot: SanityImageHotspot | null;
@@ -2431,6 +4215,23 @@ export type INTEGRATION_QUERY_RESULT = {
         }>;
         theme: "dark" | "light" | null;
         background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "nextStepsBlock";
+        heading: string;
+        body: string | null;
+        label: string | null;
+        onGlow: boolean | null;
+        items: Array<{
+          _key: string;
+          title: string;
+          body: string | null;
+        }>;
+        theme: "dark" | "light" | null;
+        background: null;
         anchorId: string | null;
         paddingTop: "default" | "none" | null;
       }
@@ -2497,6 +4298,149 @@ export type INTEGRATION_QUERY_RESULT = {
         code: string | null;
         theme: "dark" | "light" | null;
         anchorId: string | null;
+      }
+    | {
+        _key: string;
+        _type: "platformBlock";
+        label: string | null;
+        heading: string;
+        description: string | null;
+        metrics: Array<{
+          _key: string;
+          label: string;
+          value: string;
+        }> | null;
+        showcaseImage: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number;
+                height: number;
+              } | null;
+            } | null;
+          } | null;
+        } | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "postGridBlock";
+        eyebrow: string | null;
+        heading: string;
+        searchPlaceholder: string | null;
+        searchLabel: string | null;
+        searchButton: string | null;
+        counter: string | null;
+        filterLabel: string | null;
+        allLabel: string | null;
+        readLabel: string | null;
+        emptyHeading: string | null;
+        emptyText: string | null;
+        clearLabel: string | null;
+        posts: Array<{
+          _id: string;
+          title: string;
+          category: string;
+          excerpt: string;
+          href: string | null;
+          mainImage: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          } | null;
+        }>;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
+        _type: "pricingSetupBlock";
+        eyebrow: string | null;
+        heading: string;
+        intro: {
+          eyebrow: string | null;
+          heading: string | null;
+          body: string | null;
+          title: string | null;
+          description: string | null;
+          list: Array<string> | null;
+          button: {
+            label: string;
+            variant: "outline" | "primary" | null;
+            link: {
+              openInNewTab: boolean | null;
+              href: string | null;
+            };
+          } | null;
+          note: string | null;
+        } | null;
+        configurator: {
+          title: string | null;
+          resetLabel: string | null;
+          locations: {
+            label: string | null;
+            options: Array<string>;
+          } | null;
+          people: {
+            label: string | null;
+            options: Array<string>;
+          } | null;
+          workflows: {
+            label: string | null;
+            items: Array<{
+              _key: string;
+              title: string;
+              description: string | null;
+              selected: boolean | null;
+            }> | null;
+          } | null;
+          summary: {
+            label: string | null;
+            emptyText: string | null;
+          } | null;
+          contact: {
+            email: {
+              label: string | null;
+              placeholder: string | null;
+            } | null;
+            company: {
+              label: string | null;
+              placeholder: string | null;
+            } | null;
+          } | null;
+          submitLabel: string | null;
+          successHeading: string | null;
+          successBody: string | null;
+          messages: {
+            required: string | null;
+            invalidEmail: string | null;
+            error: string | null;
+          } | null;
+        } | null;
+        theme: "dark" | "light" | null;
+        background: null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
       }
     | {
         _key: string;
@@ -2568,6 +4512,35 @@ export type INTEGRATION_QUERY_RESULT = {
       }
     | {
         _key: string;
+        _type: "seasonPlansBlock";
+        label: string | null;
+        heading: string;
+        winterLabel: string;
+        summerLabel: string;
+        unit: string | null;
+        plans: Array<{
+          _key: string;
+          label: string | null;
+          title: string;
+          winterText: string | null;
+          summerText: string | null;
+          list: Array<string> | null;
+          buttonLabel: string | null;
+          buttonLink: {
+            openInNewTab: boolean | null;
+            href: string | null;
+          } | null;
+          highlighted: boolean | null;
+          badge: string | null;
+        }>;
+        footnote: string | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
+    | {
+        _key: string;
         _type: "statsBlock";
         items: Array<{
           _key: string;
@@ -2577,6 +4550,67 @@ export type INTEGRATION_QUERY_RESULT = {
         theme: "dark" | "light" | null;
         background: "default" | "surface" | null;
         anchorId: string | null;
+      }
+    | {
+        _key: string;
+        _type: "storiesBlock";
+        label: string | null;
+        heading: string;
+        previousLabel: string;
+        nextLabel: string;
+        scenes: Array<{
+          _key: string;
+          label: string | null;
+          title: string | null;
+          caption: string | null;
+          description: string;
+          image: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          } | null;
+        }>;
+        vision: {
+          title: string | null;
+          label: string | null;
+          description: string | null;
+          icons: Array<{
+            _key: string;
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          }> | null;
+        } | null;
+        visionStats: Array<{
+          _key: string;
+          label: string | null;
+          value: string;
+          description: string | null;
+        }> | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
       }
     | {
         _key: string;
@@ -2636,6 +4670,36 @@ export type INTEGRATION_QUERY_RESULT = {
         anchorId: string | null;
         paddingTop: "default" | "none" | null;
       }
+    | {
+        _key: string;
+        _type: "workflowTabsBlock";
+        label: string | null;
+        heading: string;
+        items: Array<{
+          _key: string;
+          title: string;
+          description: string | null;
+          image: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: {
+                  width: number;
+                  height: number;
+                } | null;
+              } | null;
+            } | null;
+          };
+        }> | null;
+        theme: "dark" | "light" | null;
+        background: "default" | "surface" | null;
+        anchorId: string | null;
+        paddingTop: "default" | "none" | null;
+      }
   > | null;
 } | null;
 
@@ -2648,15 +4712,16 @@ export type INTEGRATION_SLUGS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/queries.ts
 // Variable: POST_QUERY
-// Query: *[_type == "post" && language == $language && slug.current == $slug][0]{      _id,  title,  "slug": slug.current,  publishedAt,  category,  excerpt,  featured,  mainImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    _type,    body[]{      _type == "block" => {  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},      _type == "image" => {_key, _type, caption,   alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}    },    seo{title, description, image, noIndex},    "related": *[_type == "post" && language == $language && defined(slug.current) && slug.current != $slug]      | order(publishedAt desc)[0...3]{  _id,  title,  "slug": slug.current,  publishedAt,  category,  excerpt,  featured,  mainImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}}  }
+// Query: *[_type == "post" && language == $language && slug.current == $slug][0]{    _id,    _type,    title,    "slug": slug.current,    publishedAt,    category,    readTime,    excerpt,    mainImage{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},    backLabel,    previousLabel,    nextLabel,    body[]{      _type == "block" => {  ...,  markDefs[]{    ...,    _type == "link" => {  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}  }},      _type == "image" => {_key, _type, caption,   alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}}    },    closingCta{  _type == "bigCtaBlock" => {    eyebrow,    heading,    buttons[]{_key,   label,  variant,  link{  openInNewTab,  "href": select(    linkType == "internal" => select(      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,      string($prefix) + "/" + page->slug.current    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),    url  )}},    image{  alt,  hotspot,  crop,  asset->{_id, metadata{lqip, dimensions{width, height}}}},      theme,  background,  anchorId,  paddingTop  }},    seo{title, description, image, noIndex},    "previous": *[_type == "post" && language == $language && defined(slug.current) && _id != ^._id && publishedAt >= ^.publishedAt]      | order(publishedAt asc, _id asc)[0]{title, "slug": slug.current},    "next": *[_type == "post" && language == $language && defined(slug.current) && _id != ^._id && publishedAt <= ^.publishedAt]      | order(publishedAt desc, _id desc)[0]{title, "slug": slug.current}  }
 export type POST_QUERY_RESULT = {
   _id: string;
+  _type: "post";
   title: string;
   slug: string;
   publishedAt: string;
-  category: "company" | "integrations" | "productNews";
+  category: string;
+  readTime: string | null;
   excerpt: string;
-  featured: boolean | null;
   mainImage: {
     alt: string;
     hotspot: SanityImageHotspot | null;
@@ -2672,7 +4737,9 @@ export type POST_QUERY_RESULT = {
       } | null;
     } | null;
   } | null;
-  _type: "post";
+  backLabel: string | null;
+  previousLabel: string | null;
+  nextLabel: string | null;
   body: Array<
     | {
         children?: Array<{
@@ -2716,27 +4783,19 @@ export type POST_QUERY_RESULT = {
         } | null;
       }
   > | null;
-  seo: {
-    title: string | null;
-    description: string | null;
+  closingCta: {
+    eyebrow: string | null;
+    heading: string;
+    buttons: Array<{
+      _key: string;
+      label: string;
+      variant: "outline" | "primary" | null;
+      link: {
+        openInNewTab: boolean | null;
+        href: string | null;
+      };
+    }> | null;
     image: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    } | null;
-    noIndex: boolean | null;
-  } | null;
-  related: Array<{
-    _id: string;
-    title: string;
-    slug: string;
-    publishedAt: string;
-    category: "company" | "integrations" | "productNews";
-    excerpt: string;
-    featured: boolean | null;
-    mainImage: {
       alt: string;
       hotspot: SanityImageHotspot | null;
       crop: SanityImageCrop | null;
@@ -2751,7 +4810,31 @@ export type POST_QUERY_RESULT = {
         } | null;
       } | null;
     } | null;
-  }>;
+    theme: "dark" | "light" | null;
+    background: "default" | "surface" | null;
+    anchorId: string | null;
+    paddingTop: "default" | "none" | null;
+  } | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+    image: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    } | null;
+    noIndex: boolean | null;
+  } | null;
+  previous: {
+    title: string;
+    slug: string;
+  } | null;
+  next: {
+    title: string;
+    slug: string;
+  } | null;
 } | null;
 
 // Source: src/sanity/queries.ts
@@ -2765,12 +4848,12 @@ export type POST_SLUGS_QUERY_RESULT = Array<{
 declare global {
   interface SanityQueries {
     '\n  *[_type == "translation.metadata"]{\n    "items": translations[]{\n      language,\n      "type": value->_type,\n      "slug": value->slug.current,\n      "isHome": value->_id in *[_type == "siteSettings"].homePage._ref\n    }\n  }\n': TRANSLATIONS_QUERY_RESULT;
-    '\n  *[_type == "siteSettings" && language == $language][0]{\n    siteTitle,\n    seo{title, description, image},\n    logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    logoOnLight{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    navItems[]{_key, \n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    secondaryLink{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    primaryCta{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    tagline,\n    footerColumns[]{_key, title, links[]{_key, \n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n}},\n    contact{title, lines, link{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n}},\n    legal{copyright, link{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n}}\n  }\n': SETTINGS_QUERY_RESULT;
-    '\n  *[_type == "page" && language == $language && select(\n    $slug == "" => _id == *[_type == "siteSettings" && language == $language][0].homePage._ref,\n    slug.current == $slug\n  )][0]{\n    _id,\n    _type,\n    title,\n    "slug": slug.current,\n    "isHome": _id == *[_type == "siteSettings" && language == $language][0].homePage._ref,\n    seo{title, description, image, noIndex},\n    \n  blocks[]{\n    _key,\n    _type,\n    \n  _type == "heroBlock" => {\n    eyebrow,\n    heading,\n    body,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    action,\n    buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    plateSearch{placeholder, buttonLabel, targetUrl},\n    height,\n    theme,\n    anchorId\n  }\n,\n    \n  _type == "pageHeroBlock" => {\n    eyebrow,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    contactLines[]{_key, label, href},\n    media,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    codeMethod,\n    codePath,\n    code,\n    theme,\n    anchorId\n  }\n,\n    \n  _type == "anchorNavBlock" => {\n    items[]{_key, label, anchorId},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "productScreenBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    note,\n    screen,\n    layout,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "textMediaBlock" => {\n    eyebrow,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    list,\n    listStyle,\n    link{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    imagePosition,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "featureGridBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    headerLink{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]{\n      _key,\n      title,\n      body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n      image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n      link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n    },\n    variant,\n    source,\n    layout,\n    "related": ^.relatedItems[]->{\n      _id,\n      name,\n      shortDescription,\n      "href": select(\n        defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n        hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n        string($prefix) + "/integrations?category=" + category->slug.current\n      )\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "featureRowsBlock" => {\n    heading,\n    rows[]{_key, title, body, image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}, link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}, linkLabel},\n    style,\n    imagePosition,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "linkListBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]{_key, label, meta, link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "richTextBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    layout,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "imageBlock" => {\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    aspect,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "statsBlock" => {\n    items[]{_key, value, label},\n    theme,\n    background,\n    anchorId\n  }\n,\n    \n  _type == "logoGridBlock" => {\n    heading,\n    body,\n    button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]->{_id, name, logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "integrationDirectoryBlock" => {\n    heading,\n    showFilter,\n    "filterCategories": filterCategories[]->slug.current,\n    labels,\n    "categories": *[_type == "integrationCategory" && language == $language && defined(slug.current)] | order(orderRank) {\n      _id,\n      "value": slug.current,\n      title\n    },\n    "integrations": select(\n      count(items) > 0 => items[]->{\n  _id,\n  name,\n  shortName,\n  "category": category->slug.current,\n  "categoryTitle": category->title,\n  "accentTile": category->accentTile,\n  shortDescription,\n  status,\n  logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n  "href": select(\n    defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n    null\n  )\n},\n      *[_type == "integration" && language == $language && defined(slug.current)] | order(orderRank) {\n  _id,\n  name,\n  shortName,\n  "category": category->slug.current,\n  "categoryTitle": category->title,\n  "accentTile": category->accentTile,\n  shortDescription,\n  status,\n  logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n  "href": select(\n    defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n    null\n  )\n}\n    ),\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "newsListBlock" => {\n    heading,\n    showFeatured,\n    showFilter,\n    pageSize,\n    labels,\n    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  excerpt,\n  featured,\n  mainImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "faqBlock" => {\n    heading,\n    source,\n    openFirst,\n    items[]{_key, question, answer[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n}},\n    "documentItems": ^.faq[]{_key, question, answer[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "formBlock" => {\n    formType,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    submitLabel,\n    finePrint[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    successHeading,\n    successBody,\n    errorText,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    layout,\n    headingLevel,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "ctaBannerBlock" => {\n    heading,\n    body,\n    "buttons": select(\n      count(buttons) > 0 => buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n      defined(button) => [button{"_key": "legacy", \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n}],\n      []\n    ),\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    style,\n    overlayOpacity,\n    theme,\n    anchorId\n  }\n\n  }\n\n  }\n': PAGE_QUERY_RESULT;
+    '\n  *[_type == "siteSettings" && language == $language][0]{\n    siteTitle,\n    seo{title, description, image},\n    logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    logoOnLight{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    navItems[]{_key, \n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    secondaryLink{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    primaryCta{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    tagline,\n    footerWordmark{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    footerImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    newsletter{title, body, submitLabel, finePrint, successHeading},\n    socialLinks[]{_key, platform, url},\n    footerColumns[]{_key, title, links[]{_key, \n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n}},\n    contact{title, lines, link{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n}},\n    legal{copyright, link{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n}}\n  }\n': SETTINGS_QUERY_RESULT;
+    '\n  *[_type == "page" && language == $language && select(\n    $slug == "" => _id == *[_type == "siteSettings" && language == $language][0].homePage._ref,\n    slug.current == $slug\n  )][0]{\n    _id,\n    _type,\n    title,\n    "slug": slug.current,\n    "isHome": _id == *[_type == "siteSettings" && language == $language][0].homePage._ref,\n    seo{title, description, image, noIndex},\n    \n  blocks[]{\n    _key,\n    _type,\n    \n  _type == "heroBlock" => {\n    eyebrow,\n    heading,\n    body,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    action,\n    buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    plateSearch{placeholder, buttonLabel, targetUrl},\n    height,\n    theme,\n    anchorId\n  }\n,\n    \n  _type == "bigCtaBlock" => {\n    eyebrow,\n    heading,\n    buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "heroSceneBlock" => {\n    overline,\n    heading,\n    subtitle,\n    button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    laptopImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    landscapeImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "platformBlock" => {\n    label,\n    heading,\n    description,\n    metrics[]{_key, label, value},\n    showcaseImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "workflowTabsBlock" => {\n    label,\n    heading,\n    items[]{_key, title, description, image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "connectedStackBlock" => {\n    label,\n    heading,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    composerLabel,\n    prompts,\n    placeholder,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "moduleCarouselBlock" => {\n    label,\n    heading,\n    items[]{_key, label, title, description, meta, status, image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    previousLabel,\n    nextLabel,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "seasonPlansBlock" => {\n    label,\n    heading,\n    winterLabel,\n    summerLabel,\n    unit,\n    plans[]{\n      _key,\n      label,\n      title,\n      winterText,\n      summerText,\n      list,\n      buttonLabel,\n      buttonLink{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n},\n      highlighted,\n      badge\n    },\n    footnote,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "storiesBlock" => {\n    label,\n    heading,\n    previousLabel,\n    nextLabel,\n    scenes[]{_key, label, title, caption, description, image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    vision{title, label, description, icons[]{_key, \n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    visionStats[]{_key, label, value, description},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "faqGroupsBlock" => {\n    label,\n    heading,\n    groups[]{_key, title, questions[]{_key, question, answer}},\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    contactTitle,\n    contactBody,\n    contactButton{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "integrationMarketBlock" => {\n    eyebrow,\n    heading,\n    searchPlaceholder,\n    searchLabel,\n    searchInputLabel,\n    requestLabel,\n    requestLink{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n},\n    marketsLabel,\n    allMarkets,\n    marketNames[]{_key, code, name},\n    categoriesLabel,\n    allCategories,\n    countLabel,\n    clearLabel,\n    featuredTitle,\n    featuredIntro,\n    listTitle,\n    listIntro,\n    availability,\n    viewLabel,\n    emptyTitle,\n    emptyText,\n    note,\n    detailNote,\n    setupLabel,\n    setupLink{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n},\n    closeLabel,\n    closeAriaLabel,\n    partnerLabel,\n    partnerTitle,\n    partnerText,\n    addLabel,\n    addLink{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n},\n    "categories": *[_type == "marketplaceCategory" && language == $language] | order(orderRank) {\n      _id,\n      title\n    },\n    "connections": *[_type == "integration" && language == $language && marketplace == true] | order(orderRank) {\n      _id,\n      name,\n      provider,\n      shortDescription,\n      marketDetail,\n      featured,\n      availability,\n      markets,\n      "categoryId": marketCategory._ref,\n      logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "pricingSetupBlock" => {\n    eyebrow,\n    heading,\n    intro{\n      eyebrow,\n      heading,\n      body,\n      title,\n      description,\n      list,\n      button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n      note\n    },\n    configurator{\n      title,\n      resetLabel,\n      locations{label, options},\n      people{label, options},\n      workflows{label, items[]{_key, title, description, selected}},\n      summary{label, emptyText},\n      contact{email{label, placeholder}, company{label, placeholder}},\n      submitLabel,\n      successHeading,\n      successBody,\n      messages{required, invalidEmail, error}\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "nextStepsBlock" => {\n    heading,\n    body,\n    label,\n    onGlow,\n    items[]{_key, title, body},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "demoFormBlock" => {\n    eyebrow,\n    heading,\n    body,\n    steps,\n    form{\n      title,\n      description,\n      fullName{label, placeholder},\n      email{label, placeholder},\n      company{label, placeholder},\n      website{label, placeholder},\n      details{label, placeholder},\n      integrationTemplate,\n      consent[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n      submitLabel,\n      successHeading,\n      successBody,\n      messages{required, invalidEmail, consentRequired, error}\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "legalDocumentBlock" => {\n    eyebrow,\n    heading,\n    lastUpdated,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "postGridBlock" => {\n    eyebrow,\n    heading,\n    searchPlaceholder,\n    searchLabel,\n    searchButton,\n    counter,\n    filterLabel,\n    allLabel,\n    readLabel,\n    emptyHeading,\n    emptyText,\n    clearLabel,\n    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc, _id asc){\n      _id,\n      title,\n      category,\n      excerpt,\n      "href": string($prefix) + "/blog/" + slug.current,\n      mainImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "pageHeroBlock" => {\n    eyebrow,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    contactLines[]{_key, label, href},\n    media,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    codeMethod,\n    codePath,\n    code,\n    theme,\n    anchorId\n  }\n,\n    \n  _type == "anchorNavBlock" => {\n    items[]{_key, label, anchorId},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "productScreenBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    note,\n    screen,\n    layout,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "textMediaBlock" => {\n    eyebrow,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    list,\n    listStyle,\n    link{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    imagePosition,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "featureGridBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    headerLink{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]{\n      _key,\n      title,\n      body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n      image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n      link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n    },\n    variant,\n    source,\n    layout,\n    "related": ^.relatedItems[]->{\n      _id,\n      name,\n      shortDescription,\n      "href": select(\n        defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n        hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n        string($prefix) + "/integrations?category=" + category->slug.current\n      )\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "featureRowsBlock" => {\n    heading,\n    rows[]{_key, title, body, image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}, link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}, linkLabel},\n    style,\n    imagePosition,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "linkListBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]{_key, label, meta, link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "richTextBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    layout,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "imageBlock" => {\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    aspect,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "statsBlock" => {\n    items[]{_key, value, label},\n    theme,\n    background,\n    anchorId\n  }\n,\n    \n  _type == "logoGridBlock" => {\n    heading,\n    body,\n    button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]->{_id, name, logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "integrationDirectoryBlock" => {\n    heading,\n    showFilter,\n    "filterCategories": filterCategories[]->slug.current,\n    labels,\n    "categories": *[_type == "integrationCategory" && language == $language && defined(slug.current)] | order(orderRank) {\n      _id,\n      "value": slug.current,\n      title\n    },\n    "integrations": select(\n      count(items) > 0 => items[]->{\n  _id,\n  name,\n  shortName,\n  "category": category->slug.current,\n  "categoryTitle": category->title,\n  "accentTile": category->accentTile,\n  shortDescription,\n  status,\n  logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n  "href": select(\n    defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n    null\n  )\n},\n      *[_type == "integration" && language == $language && defined(slug.current)] | order(orderRank) {\n  _id,\n  name,\n  shortName,\n  "category": category->slug.current,\n  "categoryTitle": category->title,\n  "accentTile": category->accentTile,\n  shortDescription,\n  status,\n  logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n  "href": select(\n    defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n    null\n  )\n}\n    ),\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "newsListBlock" => {\n    heading,\n    showFeatured,\n    showFilter,\n    pageSize,\n    labels,\n    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  excerpt,\n  featured,\n  mainImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "faqBlock" => {\n    heading,\n    source,\n    openFirst,\n    items[]{_key, question, answer[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n}},\n    "documentItems": ^.faq[]{_key, question, answer[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "formBlock" => {\n    formType,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    submitLabel,\n    finePrint[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    successHeading,\n    successBody,\n    errorText,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    layout,\n    headingLevel,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "ctaBannerBlock" => {\n    heading,\n    body,\n    "buttons": select(\n      count(buttons) > 0 => buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n      defined(button) => [button{"_key": "legacy", \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n}],\n      []\n    ),\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    style,\n    overlayOpacity,\n    theme,\n    anchorId\n  }\n\n  }\n\n  }\n': PAGE_QUERY_RESULT;
     '\n  *[_type == "page" && language == $language && defined(slug.current)]{"slug": slug.current}\n': PAGE_SLUGS_QUERY_RESULT;
-    '\n  *[_type == "integration" && language == $language && slug.current == $slug && hasDetailPage == true][0]{\n    _id,\n    _type,\n    name,\n    "slug": slug.current,\n    kind,\n    "category": category->slug.current,\n    "categoryTitle": category->title,\n    shortDescription,\n    seo{title, description, image, noIndex},\n    \n  blocks[]{\n    _key,\n    _type,\n    \n  _type == "heroBlock" => {\n    eyebrow,\n    heading,\n    body,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    action,\n    buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    plateSearch{placeholder, buttonLabel, targetUrl},\n    height,\n    theme,\n    anchorId\n  }\n,\n    \n  _type == "pageHeroBlock" => {\n    eyebrow,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    contactLines[]{_key, label, href},\n    media,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    codeMethod,\n    codePath,\n    code,\n    theme,\n    anchorId\n  }\n,\n    \n  _type == "anchorNavBlock" => {\n    items[]{_key, label, anchorId},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "productScreenBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    note,\n    screen,\n    layout,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "textMediaBlock" => {\n    eyebrow,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    list,\n    listStyle,\n    link{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    imagePosition,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "featureGridBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    headerLink{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]{\n      _key,\n      title,\n      body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n      image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n      link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n    },\n    variant,\n    source,\n    layout,\n    "related": ^.relatedItems[]->{\n      _id,\n      name,\n      shortDescription,\n      "href": select(\n        defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n        hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n        string($prefix) + "/integrations?category=" + category->slug.current\n      )\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "featureRowsBlock" => {\n    heading,\n    rows[]{_key, title, body, image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}, link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}, linkLabel},\n    style,\n    imagePosition,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "linkListBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]{_key, label, meta, link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "richTextBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    layout,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "imageBlock" => {\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    aspect,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "statsBlock" => {\n    items[]{_key, value, label},\n    theme,\n    background,\n    anchorId\n  }\n,\n    \n  _type == "logoGridBlock" => {\n    heading,\n    body,\n    button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]->{_id, name, logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "integrationDirectoryBlock" => {\n    heading,\n    showFilter,\n    "filterCategories": filterCategories[]->slug.current,\n    labels,\n    "categories": *[_type == "integrationCategory" && language == $language && defined(slug.current)] | order(orderRank) {\n      _id,\n      "value": slug.current,\n      title\n    },\n    "integrations": select(\n      count(items) > 0 => items[]->{\n  _id,\n  name,\n  shortName,\n  "category": category->slug.current,\n  "categoryTitle": category->title,\n  "accentTile": category->accentTile,\n  shortDescription,\n  status,\n  logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n  "href": select(\n    defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n    null\n  )\n},\n      *[_type == "integration" && language == $language && defined(slug.current)] | order(orderRank) {\n  _id,\n  name,\n  shortName,\n  "category": category->slug.current,\n  "categoryTitle": category->title,\n  "accentTile": category->accentTile,\n  shortDescription,\n  status,\n  logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n  "href": select(\n    defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n    null\n  )\n}\n    ),\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "newsListBlock" => {\n    heading,\n    showFeatured,\n    showFilter,\n    pageSize,\n    labels,\n    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  excerpt,\n  featured,\n  mainImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "faqBlock" => {\n    heading,\n    source,\n    openFirst,\n    items[]{_key, question, answer[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n}},\n    "documentItems": ^.faq[]{_key, question, answer[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "formBlock" => {\n    formType,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    submitLabel,\n    finePrint[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    successHeading,\n    successBody,\n    errorText,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    layout,\n    headingLevel,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "ctaBannerBlock" => {\n    heading,\n    body,\n    "buttons": select(\n      count(buttons) > 0 => buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n      defined(button) => [button{"_key": "legacy", \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n}],\n      []\n    ),\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    style,\n    overlayOpacity,\n    theme,\n    anchorId\n  }\n\n  }\n\n  }\n': INTEGRATION_QUERY_RESULT;
+    '\n  *[_type == "integration" && language == $language && slug.current == $slug && hasDetailPage == true][0]{\n    _id,\n    _type,\n    name,\n    "slug": slug.current,\n    kind,\n    "category": category->slug.current,\n    "categoryTitle": category->title,\n    shortDescription,\n    seo{title, description, image, noIndex},\n    \n  blocks[]{\n    _key,\n    _type,\n    \n  _type == "heroBlock" => {\n    eyebrow,\n    heading,\n    body,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    action,\n    buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    plateSearch{placeholder, buttonLabel, targetUrl},\n    height,\n    theme,\n    anchorId\n  }\n,\n    \n  _type == "bigCtaBlock" => {\n    eyebrow,\n    heading,\n    buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "heroSceneBlock" => {\n    overline,\n    heading,\n    subtitle,\n    button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    laptopImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    landscapeImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "platformBlock" => {\n    label,\n    heading,\n    description,\n    metrics[]{_key, label, value},\n    showcaseImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "workflowTabsBlock" => {\n    label,\n    heading,\n    items[]{_key, title, description, image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "connectedStackBlock" => {\n    label,\n    heading,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    composerLabel,\n    prompts,\n    placeholder,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "moduleCarouselBlock" => {\n    label,\n    heading,\n    items[]{_key, label, title, description, meta, status, image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    previousLabel,\n    nextLabel,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "seasonPlansBlock" => {\n    label,\n    heading,\n    winterLabel,\n    summerLabel,\n    unit,\n    plans[]{\n      _key,\n      label,\n      title,\n      winterText,\n      summerText,\n      list,\n      buttonLabel,\n      buttonLink{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n},\n      highlighted,\n      badge\n    },\n    footnote,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "storiesBlock" => {\n    label,\n    heading,\n    previousLabel,\n    nextLabel,\n    scenes[]{_key, label, title, caption, description, image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    vision{title, label, description, icons[]{_key, \n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    visionStats[]{_key, label, value, description},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "faqGroupsBlock" => {\n    label,\n    heading,\n    groups[]{_key, title, questions[]{_key, question, answer}},\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    contactTitle,\n    contactBody,\n    contactButton{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "integrationMarketBlock" => {\n    eyebrow,\n    heading,\n    searchPlaceholder,\n    searchLabel,\n    searchInputLabel,\n    requestLabel,\n    requestLink{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n},\n    marketsLabel,\n    allMarkets,\n    marketNames[]{_key, code, name},\n    categoriesLabel,\n    allCategories,\n    countLabel,\n    clearLabel,\n    featuredTitle,\n    featuredIntro,\n    listTitle,\n    listIntro,\n    availability,\n    viewLabel,\n    emptyTitle,\n    emptyText,\n    note,\n    detailNote,\n    setupLabel,\n    setupLink{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n},\n    closeLabel,\n    closeAriaLabel,\n    partnerLabel,\n    partnerTitle,\n    partnerText,\n    addLabel,\n    addLink{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n},\n    "categories": *[_type == "marketplaceCategory" && language == $language] | order(orderRank) {\n      _id,\n      title\n    },\n    "connections": *[_type == "integration" && language == $language && marketplace == true] | order(orderRank) {\n      _id,\n      name,\n      provider,\n      shortDescription,\n      marketDetail,\n      featured,\n      availability,\n      markets,\n      "categoryId": marketCategory._ref,\n      logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "pricingSetupBlock" => {\n    eyebrow,\n    heading,\n    intro{\n      eyebrow,\n      heading,\n      body,\n      title,\n      description,\n      list,\n      button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n      note\n    },\n    configurator{\n      title,\n      resetLabel,\n      locations{label, options},\n      people{label, options},\n      workflows{label, items[]{_key, title, description, selected}},\n      summary{label, emptyText},\n      contact{email{label, placeholder}, company{label, placeholder}},\n      submitLabel,\n      successHeading,\n      successBody,\n      messages{required, invalidEmail, error}\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "nextStepsBlock" => {\n    heading,\n    body,\n    label,\n    onGlow,\n    items[]{_key, title, body},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "demoFormBlock" => {\n    eyebrow,\n    heading,\n    body,\n    steps,\n    form{\n      title,\n      description,\n      fullName{label, placeholder},\n      email{label, placeholder},\n      company{label, placeholder},\n      website{label, placeholder},\n      details{label, placeholder},\n      integrationTemplate,\n      consent[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n      submitLabel,\n      successHeading,\n      successBody,\n      messages{required, invalidEmail, consentRequired, error}\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "legalDocumentBlock" => {\n    eyebrow,\n    heading,\n    lastUpdated,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "postGridBlock" => {\n    eyebrow,\n    heading,\n    searchPlaceholder,\n    searchLabel,\n    searchButton,\n    counter,\n    filterLabel,\n    allLabel,\n    readLabel,\n    emptyHeading,\n    emptyText,\n    clearLabel,\n    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc, _id asc){\n      _id,\n      title,\n      category,\n      excerpt,\n      "href": string($prefix) + "/blog/" + slug.current,\n      mainImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "pageHeroBlock" => {\n    eyebrow,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    contactLines[]{_key, label, href},\n    media,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    codeMethod,\n    codePath,\n    code,\n    theme,\n    anchorId\n  }\n,\n    \n  _type == "anchorNavBlock" => {\n    items[]{_key, label, anchorId},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "productScreenBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    note,\n    screen,\n    layout,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "textMediaBlock" => {\n    eyebrow,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    list,\n    listStyle,\n    link{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    imagePosition,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "featureGridBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    headerLink{\n  label,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]{\n      _key,\n      title,\n      body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n      image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n      link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n    },\n    variant,\n    source,\n    layout,\n    "related": ^.relatedItems[]->{\n      _id,\n      name,\n      shortDescription,\n      "href": select(\n        defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n        hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n        string($prefix) + "/integrations?category=" + category->slug.current\n      )\n    },\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "featureRowsBlock" => {\n    heading,\n    rows[]{_key, title, body, image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}, link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}, linkLabel},\n    style,\n    imagePosition,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "linkListBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]{_key, label, meta, link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "richTextBlock" => {\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    layout,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "imageBlock" => {\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    aspect,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "statsBlock" => {\n    items[]{_key, value, label},\n    theme,\n    background,\n    anchorId\n  }\n,\n    \n  _type == "logoGridBlock" => {\n    heading,\n    body,\n    button{\n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    items[]->{_id, name, logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "integrationDirectoryBlock" => {\n    heading,\n    showFilter,\n    "filterCategories": filterCategories[]->slug.current,\n    labels,\n    "categories": *[_type == "integrationCategory" && language == $language && defined(slug.current)] | order(orderRank) {\n      _id,\n      "value": slug.current,\n      title\n    },\n    "integrations": select(\n      count(items) > 0 => items[]->{\n  _id,\n  name,\n  shortName,\n  "category": category->slug.current,\n  "categoryTitle": category->title,\n  "accentTile": category->accentTile,\n  shortDescription,\n  status,\n  logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n  "href": select(\n    defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n    null\n  )\n},\n      *[_type == "integration" && language == $language && defined(slug.current)] | order(orderRank) {\n  _id,\n  name,\n  shortName,\n  "category": category->slug.current,\n  "categoryTitle": category->title,\n  "accentTile": category->accentTile,\n  shortDescription,\n  status,\n  logo{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n  "href": select(\n    defined(linkOverride.linkType) => linkOverride{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}.href,\n    hasDetailPage == true => string($prefix) + "/integrations/" + slug.current,\n    null\n  )\n}\n    ),\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "newsListBlock" => {\n    heading,\n    showFeatured,\n    showFilter,\n    pageSize,\n    labels,\n    "posts": *[_type == "post" && language == $language && defined(slug.current)] | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  excerpt,\n  featured,\n  mainImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "faqBlock" => {\n    heading,\n    source,\n    openFirst,\n    items[]{_key, question, answer[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n}},\n    "documentItems": ^.faq[]{_key, question, answer[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n}},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "formBlock" => {\n    formType,\n    heading,\n    body[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    submitLabel,\n    finePrint[]{\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n    successHeading,\n    successBody,\n    errorText,\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    layout,\n    headingLevel,\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n,\n    \n  _type == "ctaBannerBlock" => {\n    heading,\n    body,\n    "buttons": select(\n      count(buttons) > 0 => buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n      defined(button) => [button{"_key": "legacy", \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n}],\n      []\n    ),\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    style,\n    overlayOpacity,\n    theme,\n    anchorId\n  }\n\n  }\n\n  }\n': INTEGRATION_QUERY_RESULT;
     '\n  *[_type == "integration" && language == $language && hasDetailPage == true && defined(slug.current)]{"slug": slug.current}\n': INTEGRATION_SLUGS_QUERY_RESULT;
-    '\n  *[_type == "post" && language == $language && slug.current == $slug][0]{\n    \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  excerpt,\n  featured,\n  mainImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n,\n    _type,\n    body[]{\n      _type == "block" => {\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n      _type == "image" => {_key, _type, caption, \n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n    },\n    seo{title, description, image, noIndex},\n    "related": *[_type == "post" && language == $language && defined(slug.current) && slug.current != $slug]\n      | order(publishedAt desc)[0...3]{\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  excerpt,\n  featured,\n  mainImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n}\n  }\n': POST_QUERY_RESULT;
+    '\n  *[_type == "post" && language == $language && slug.current == $slug][0]{\n    _id,\n    _type,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    category,\n    readTime,\n    excerpt,\n    mainImage{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    backLabel,\n    previousLabel,\n    nextLabel,\n    body[]{\n      _type == "block" => {\n  ...,\n  markDefs[]{\n    ...,\n    _type == "link" => {\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n  }\n},\n      _type == "image" => {_key, _type, caption, \n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n}\n    },\n    closingCta{\n  _type == "bigCtaBlock" => {\n    eyebrow,\n    heading,\n    buttons[]{_key, \n  label,\n  variant,\n  link{\n  openInNewTab,\n  "href": select(\n    linkType == "internal" => select(\n      page._ref in *[_type == "siteSettings"].homePage._ref => string($home),\n      page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,\n      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,\n      string($prefix) + "/" + page->slug.current\n    ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),\n    url\n  )\n}\n},\n    image{\n  alt,\n  hotspot,\n  crop,\n  asset->{_id, metadata{lqip, dimensions{width, height}}}\n},\n    \n  theme,\n  background,\n  anchorId,\n  paddingTop\n\n  }\n},\n    seo{title, description, image, noIndex},\n    "previous": *[_type == "post" && language == $language && defined(slug.current) && _id != ^._id && publishedAt >= ^.publishedAt]\n      | order(publishedAt asc, _id asc)[0]{title, "slug": slug.current},\n    "next": *[_type == "post" && language == $language && defined(slug.current) && _id != ^._id && publishedAt <= ^.publishedAt]\n      | order(publishedAt desc, _id desc)[0]{title, "slug": slug.current}\n  }\n': POST_QUERY_RESULT;
     '\n  *[_type == "post" && language == $language && defined(slug.current)]{"slug": slug.current}\n': POST_SLUGS_QUERY_RESULT;
   }
 }

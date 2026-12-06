@@ -15,7 +15,7 @@ export const linkFields = /* groq */ `
     linkType == "internal" => select(
       page._ref in *[_type == "siteSettings"].homePage._ref => string($home),
       page->_type == "integration" => string($prefix) + "/integrations/" + page->slug.current,
-      page->_type == "post" => string($prefix) + "/news/" + page->slug.current,
+      page->_type == "post" => string($prefix) + "/blog/" + page->slug.current,
       string($prefix) + "/" + page->slug.current
     ) + select(defined(anchor) && anchor != "" => "#" + anchor, ""),
     url

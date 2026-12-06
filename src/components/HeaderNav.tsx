@@ -18,12 +18,13 @@ interface HeaderNavProps {
 }
 
 const navLink =
-  'relative py-[22px] text-[15px] font-medium text-fg after:absolute after:inset-x-0 after:bottom-[14px] after:h-[2px] after:bg-accent after:opacity-0 aria-[current=page]:after:opacity-100'
+  'whitespace-nowrap text-[14px] text-fg-muted transition-colors duration-150 hover:text-fg aria-[current=page]:text-fg'
 
 const ctaLink =
-  'whitespace-nowrap rounded-[2px] bg-accent px-4 py-2.5 text-[15px] font-semibold text-on-accent transition-colors duration-150 ease-in-out hover:bg-accent-hover'
+  'inline-flex h-[46px] items-center whitespace-nowrap rounded-full bg-accent px-5 text-[14px] font-medium text-on-accent transition-colors duration-150 hover:bg-accent-hover'
 
-export function HeaderNav({logo, navItems, secondaryLink, primaryCta}: HeaderNavProps) {
+/** The floating menu pill. It stays at the top while the page scrolls. */
+export function HeaderNav({logo, navItems, primaryCta}: HeaderNavProps) {
   const pathname = usePathname()
   const {header} = useDictionary()
   const [open, setOpen] = useState(false)
@@ -44,58 +45,51 @@ export function HeaderNav({logo, navItems, secondaryLink, primaryCta}: HeaderNav
   ))
 
   return (
-    <div className="container-site flex min-h-16 flex-wrap items-center justify-between gap-5">
-      {logo}
+    <div className="pointer-events-none fixed inset-x-0 top-5 z-50 px-4 sm:px-6">
+      <div className="pointer-events-auto mx-auto max-w-[1120px] rounded-[40px] border border-white/10 bg-bg/70 backdrop-blur-xl">
+        <div className="flex min-h-[64px] items-center justify-between gap-4 py-2 pr-2 pl-6 sm:pl-[30px]">
+          {logo}
 
-      <nav aria-label={header.mainNav} className="hidden items-center gap-[clamp(16px,2.4vw,32px)] nav:flex">
-        {links}
-      </nav>
-
-      <div className="hidden items-center gap-5 nav:flex">
-        <LanguageSwitcher />
-        {secondaryLink && (
-          <SmartLink link={secondaryLink.link} className="text-[15px] font-medium text-fg">
-            {secondaryLink.label}
-          </SmartLink>
-        )}
-        {primaryCta && (
-          <SmartLink link={primaryCta.link} className={ctaLink}>
-            {primaryCta.label}
-          </SmartLink>
-        )}
-      </div>
-
-      <button
-        type="button"
-        className="-mr-2 cursor-pointer p-2 text-[15px] font-medium text-fg nav:hidden"
-        aria-expanded={open}
-        aria-controls="mobile-menu"
-        onClick={() => setOpen((value) => !value)}
-      >
-        {open ? header.closeMenu : header.menu}
-      </button>
-
-      {open && (
-        // Clicking any link in the panel closes it.
-        <div id="mobile-menu" className="flex w-full flex-col pb-6 nav:hidden" onClick={() => setOpen(false)}>
-          <nav aria-label={header.mainNav} className="flex flex-col [&>a]:py-3 [&>a]:after:hidden">
+          <nav aria-label={header.mainNav} className="hidden items-center gap-8 nav:flex">
             {links}
           </nav>
-          <div className="mt-4 flex flex-wrap items-center gap-5 border-t border-line pt-5">
-            <LanguageSwitcher labels="full" className="w-full" />
-            {secondaryLink && (
-              <SmartLink link={secondaryLink.link} className="text-[15px] font-medium text-fg">
-                {secondaryLink.label}
-              </SmartLink>
-            )}
+
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher className="hidden nav:block" />
             {primaryCta && (
-              <SmartLink link={primaryCta.link} className={ctaLink}>
+              <SmartLink link={primaryCta.link} className={`${ctaLink} hidden sm:inline-flex`}>
                 {primaryCta.label}
               </SmartLink>
             )}
+            <button
+              type="button"
+              className="mr-2 cursor-pointer px-2 py-2 text-[14px] text-fg nav:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((value) => !value)}
+            >
+              {open ? header.closeMenu : header.menu}
+            </button>
           </div>
         </div>
-      )}
+
+        {open && (
+          // Clicking any link in the panel closes it.
+          <div id="mobile-menu" className="flex flex-col px-6 pb-6 nav:hidden" onClick={() => setOpen(false)}>
+            <nav aria-label={header.mainNav} className="flex flex-col border-t border-white/10 pt-3 [&>a]:py-3 [&>a]:text-[18px]">
+              {links}
+            </nav>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+              <LanguageSwitcher labels="full" />
+              {primaryCta && (
+                <SmartLink link={primaryCta.link} className={ctaLink}>
+                  {primaryCta.label}
+                </SmartLink>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

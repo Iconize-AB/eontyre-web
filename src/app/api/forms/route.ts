@@ -1,9 +1,9 @@
 import {NextResponse, type NextRequest} from 'next/server'
 
-import {HONEYPOT, isFormType, validateForm} from '@/lib/forms'
+import {HONEYPOT, isApiFormType, validateForm} from '@/lib/forms'
 
 /**
- * Receives contact, trial and newsletter submissions.
+ * Receives contact, trial, newsletter, demo-request and pricing-quote submissions.
  *
  * Where submissions should go is still an open question for Eontyre (BRIEF-2).
  * Until it is answered, set FORMS_WEBHOOK_URL to forward them as JSON. Without
@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
   }
 
   const formType = input.formType
-  if (!isFormType(formType)) return NextResponse.json({error: 'Unknown form'}, {status: 400})
+  if (!isApiFormType(formType)) return NextResponse.json({error: 'Unknown form'}, {status: 400})
 
   // Bots fill in the hidden field. Pretend it worked so they don't retry.
   if (typeof input[HONEYPOT] === 'string' && input[HONEYPOT]) return NextResponse.json({ok: true})

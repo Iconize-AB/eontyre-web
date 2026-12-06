@@ -38,8 +38,8 @@ export async function FaqBlock({block}: {block: Block}) {
 
   return (
     <Section settings={block}>
-      <div className="container-wide grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-start gap-x-16 gap-y-10">
-        <h2 className="type-block-h2">{block.heading || dictionary.faq.heading}</h2>
+      <div className="container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-start gap-x-16 gap-y-10">
+        <h2 className="type-title">{block.heading || dictionary.faq.heading}</h2>
         <FaqList
           questions={items.map((item) => item.question)}
           answers={items.map((item) => (

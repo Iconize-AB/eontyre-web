@@ -1,3 +1,18 @@
+import {bigCtaBlock} from './bigCta/schema'
+import {heroSceneBlock} from './heroScene/schema'
+import {platformBlock} from './platform/schema'
+import {workflowTabsBlock} from './workflowTabs/schema'
+import {connectedStackBlock} from './connectedStack/schema'
+import {moduleCarouselBlock} from './moduleCarousel/schema'
+import {seasonPlansBlock} from './seasonPlans/schema'
+import {storiesBlock} from './stories/schema'
+import {faqGroupsBlock} from './faqGroups/schema'
+import {integrationMarketBlock} from './integrationMarket/schema'
+import {pricingSetupBlock} from './pricingSetup/schema'
+import {nextStepsBlock} from './nextSteps/schema'
+import {demoFormBlock} from './demoForm/schema'
+import {legalDocumentBlock} from './legalDocument/schema'
+import {postGridBlock} from './postGrid/schema'
 import {anchorNavBlock} from './anchorNav/schema'
 import {ctaBannerBlock} from './ctaBanner/schema'
 import {faqBlock} from './faq/schema'
@@ -22,6 +37,23 @@ import {textMediaBlock} from './textMedia/schema'
  * component, then register it here and in `./index.tsx` and `./query.ts`.
  */
 export const blockSchemas = [
+  // The redesign (new blocks first)
+  bigCtaBlock,
+  heroSceneBlock,
+  platformBlock,
+  workflowTabsBlock,
+  connectedStackBlock,
+  moduleCarouselBlock,
+  seasonPlansBlock,
+  storiesBlock,
+  faqGroupsBlock,
+  integrationMarketBlock,
+  pricingSetupBlock,
+  nextStepsBlock,
+  demoFormBlock,
+  legalDocumentBlock,
+  postGridBlock,
+  // Earlier design
   // Page tops
   heroBlock,
   pageHeroBlock,

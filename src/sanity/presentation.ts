@@ -14,7 +14,7 @@ export const resolve: PresentationPluginOptions['resolve'] = {
       route: '/:locale/integrations/:slug',
       filter: `_type == "integration" && language == $locale && slug.current == $slug`,
     },
-    {route: '/:locale/news/:slug', filter: `_type == "post" && language == $locale && slug.current == $slug`},
+    {route: '/:locale/blog/:slug', filter: `_type == "post" && language == $locale && slug.current == $slug`},
     {route: '/:locale/:slug+', filter: `_type == "page" && language == $locale && slug.current == $slug`},
   ]),
   locations: {
@@ -39,8 +39,8 @@ export const resolve: PresentationPluginOptions['resolve'] = {
       select: {title: 'title', slug: 'slug.current', language: 'language'},
       resolve: (doc) => ({
         locations: [
-          {title: doc?.title || 'Untitled', href: `/${doc?.language ?? 'en'}/news/${doc?.slug ?? ''}`},
-          {title: 'News', href: `/${doc?.language ?? 'en'}/news`},
+          {title: doc?.title || 'Untitled', href: `/${doc?.language ?? 'en'}/blog/${doc?.slug ?? ''}`},
+          {title: 'Blog', href: `/${doc?.language ?? 'en'}/blog`},
         ],
       }),
     }),

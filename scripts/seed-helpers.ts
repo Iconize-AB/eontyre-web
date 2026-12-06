@@ -29,6 +29,11 @@ export const PAGE_IDS: Record<string, string> = {
   '/integrations': 'page-integrations',
   '/who-its-for': 'page-who-its-for',
   '/news': 'page-news',
+  '/pricing': 'page-pricing',
+  '/blog': 'page-blog',
+  '/request-demo': 'page-request-demo',
+  '/legal/privacy-policy': 'page-legal-privacy-policy',
+  '/legal/data-processing': 'page-legal-data-processing',
   '/about': 'page-about',
   '/support': 'page-support',
   '/start': 'page-start',
@@ -259,6 +264,20 @@ export const featureRows = (
   ...settings(options),
 })
 
+/** The closing call to action: small label, big heading, one button. See src/blocks/bigCta. */
+export const bigCta = (
+  fields: {eyebrow?: string; heading: string; button: [label: string, target: string]; image?: ReturnType<typeof image>},
+  options?: Settings,
+) => ({
+  _key: key(),
+  _type: 'bigCtaBlock',
+  eyebrow: fields.eyebrow,
+  heading: fields.heading,
+  buttons: [button(fields.button[0], fields.button[1])],
+  image: fields.image,
+  ...settings(options),
+})
+
 export const stats = (items: [string, string][]) => ({
   _key: key(),
   _type: 'statsBlock',
@@ -354,3 +373,123 @@ export function page(slug: string, title: string, description: string, blocks: u
     blocks,
   }
 }
+
+/** Home page, "Connect orders, deliveries and invoices": a sideways row of module cards. See src/blocks/moduleCarousel. */
+export const moduleCarousel = (
+  fields: {
+    label?: string
+    heading: string
+    items: {label: string; title: string; description: string; image: ReturnType<typeof image>; meta?: string; status?: string}[]
+    previousLabel?: string
+    nextLabel?: string
+  },
+  options?: Settings,
+) => ({
+  _key: key(),
+  _type: 'moduleCarouselBlock',
+  label: fields.label,
+  heading: fields.heading,
+  items: fields.items.map((item) => ({_key: key(), _type: 'moduleCard', ...item})),
+  previousLabel: fields.previousLabel ?? 'Previous',
+  nextLabel: fields.nextLabel ?? 'Next',
+  ...settings(options),
+})
+
+/** Home page, "See what changes with the season": four cards with a winter/summer switch. See src/blocks/seasonPlans. */
+export const seasonPlans = (
+  fields: {
+    label?: string
+    heading: string
+    winterLabel: string
+    summerLabel: string
+    unit?: string
+    plans: {
+      label: string
+      title: string
+      winterText: string
+      summerText: string
+      list: string[]
+      buttonLabel: string
+      buttonLink: string
+      highlighted?: boolean
+      badge?: string
+    }[]
+    footnote?: string
+  },
+  options?: Settings,
+) => ({
+  _key: key(),
+  _type: 'seasonPlansBlock',
+  label: fields.label,
+  heading: fields.heading,
+  winterLabel: fields.winterLabel,
+  summerLabel: fields.summerLabel,
+  unit: fields.unit,
+  plans: fields.plans.map(({buttonLink, ...plan}) => ({
+    _key: key(),
+    _type: 'seasonPlan',
+    highlighted: false,
+    ...plan,
+    buttonLink: link(buttonLink),
+  })),
+  footnote: fields.footnote,
+  ...settings(options),
+})
+
+/** Home page, "One industry. Six ways to take part.": story slides, the vision and two numbers. See src/blocks/stories. */
+export const stories = (
+  fields: {
+    label?: string
+    heading: string
+    previousLabel?: string
+    nextLabel?: string
+    scenes: {label: string; title: string; caption: string; description: string; image: ReturnType<typeof image>}[]
+    vision: {label: string; title: string; description: string; icons?: ReturnType<typeof image>[]}
+    visionStats: {label: string; value: string; description: string}[]
+  },
+  options?: Settings,
+) => ({
+  _key: key(),
+  _type: 'storiesBlock',
+  label: fields.label,
+  heading: fields.heading,
+  previousLabel: fields.previousLabel ?? 'Previous',
+  nextLabel: fields.nextLabel ?? 'Next',
+  scenes: fields.scenes.map((scene) => ({_key: key(), _type: 'scene', ...scene})),
+  vision: {
+    ...fields.vision,
+    icons: fields.vision.icons?.map((icon) => ({_key: key(), ...icon})),
+  },
+  visionStats: fields.visionStats.map((stat) => ({_key: key(), _type: 'visionStat', ...stat})),
+  ...settings(options),
+})
+
+/** Home page FAQ with group tabs, a contact card and a tall image. See src/blocks/faqGroups. */
+export const faqGroups = (
+  fields: {
+    label?: string
+    heading: string
+    groups: {title: string; questions: [question: string, answer: string][]}[]
+    image?: ReturnType<typeof image>
+    contactTitle?: string
+    contactBody?: string
+    contactButton?: ReturnType<typeof button>
+  },
+  options?: Settings,
+) => ({
+  _key: key(),
+  _type: 'faqGroupsBlock',
+  label: fields.label,
+  heading: fields.heading,
+  groups: fields.groups.map((group) => ({
+    _key: key(),
+    _type: 'faqGroup',
+    title: group.title,
+    questions: group.questions.map(([question, answer]) => ({_key: key(), _type: 'faqGroupQuestion', question, answer})),
+  })),
+  image: fields.image,
+  contactTitle: fields.contactTitle,
+  contactBody: fields.contactBody,
+  contactButton: fields.contactButton && {...fields.contactButton, _key: undefined},
+  ...settings(options),
+})
