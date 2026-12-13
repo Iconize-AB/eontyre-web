@@ -18,8 +18,9 @@ export function CountUp({value}: {value: string}) {
     let frame = 0
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
+      (entries) => {
+        // Updates can arrive together, so any of them counts.
+        if (!entries.some((entry) => entry.isIntersecting)) return
         observer.disconnect()
         const start = performance.now()
         const tick = (now: number) => {

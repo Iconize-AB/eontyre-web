@@ -116,8 +116,8 @@ export function Globe({className = ''}: {className?: string}) {
     let cancelled = false
 
     const observer = new IntersectionObserver(
-      async ([entry]) => {
-        if (!entry.isIntersecting) return
+      async (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
         observer.disconnect()
         // Phones get fewer dots; they are also closer together there.
         const dots = await landDots(window.innerWidth < 768 ? 45000 : 90000).catch(() => null)
@@ -222,8 +222,9 @@ function run(canvas: HTMLCanvasElement, dots: Float32Array) {
     draw(performance.now())
   })
   resize.observe(canvas)
-  const onScreen = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
+  const onScreen = new IntersectionObserver((entries) => {
+    // Updates can arrive together; the last one is current.
+    visible = entries[entries.length - 1].isIntersecting
     update()
   })
   onScreen.observe(canvas)

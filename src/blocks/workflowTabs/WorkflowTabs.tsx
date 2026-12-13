@@ -42,8 +42,8 @@ export function WorkflowTabs({items, images}: WorkflowTabsProps) {
   useEffect(() => {
     const root = rootRef.current
     if (!root || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(([entry]) => {
-      holdRef.current.hidden = !entry.isIntersecting
+    const observer = new IntersectionObserver((entries) => {
+      holdRef.current.hidden = !entries[entries.length - 1].isIntersecting
     })
     observer.observe(root)
     return () => observer.disconnect()

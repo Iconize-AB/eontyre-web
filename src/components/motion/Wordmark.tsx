@@ -13,7 +13,9 @@ export function Wordmark({viewBox, letters, title}: SvgLetters & {title: string}
     const element = ref.current
     if (!element) return
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        // Updates can arrive together; the last one is current.
+        const entry = entries[entries.length - 1]
         if (!entry.isIntersecting) setShown(false)
         else if (entry.intersectionRatio >= 0.15) setShown(true)
       },

@@ -23,8 +23,9 @@ export function Reveal<T extends ElementType = 'div'>({as, effect = 'scale', del
     const element = ref.current
     if (!element) return
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
+      (entries) => {
+        // Updates can arrive together, so any of them counts.
+        if (!entries.some((entry) => entry.isIntersecting)) return
         setShown(true)
         observer.disconnect()
       },
