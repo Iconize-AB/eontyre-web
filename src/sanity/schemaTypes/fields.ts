@@ -1,10 +1,11 @@
-import {defineField, type FieldDefinition} from 'sanity'
+import {defineField, type ConditionalProperty, type FieldDefinition} from 'sanity'
 
 interface ImageFieldOptions {
   name: string
   title: string
   description?: string
   group?: string
+  hidden?: ConditionalProperty
   required?: boolean
 }
 

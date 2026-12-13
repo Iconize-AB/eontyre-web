@@ -266,7 +266,13 @@ export const featureRows = (
 
 /** The closing call to action: small label, big heading, one button. See src/blocks/bigCta. */
 export const bigCta = (
-  fields: {eyebrow?: string; heading: string; button: [label: string, target: string]; image?: ReturnType<typeof image>},
+  fields: {
+    eyebrow?: string
+    heading: string
+    button: [label: string, target: string]
+    image?: ReturnType<typeof image>
+    showGlobe?: boolean
+  },
   options?: Settings,
 ) => ({
   _key: key(),
@@ -274,6 +280,7 @@ export const bigCta = (
   eyebrow: fields.eyebrow,
   heading: fields.heading,
   buttons: [button(fields.button[0], fields.button[1])],
+  showGlobe: Boolean(fields.showGlobe),
   image: fields.image,
   ...settings(options),
 })

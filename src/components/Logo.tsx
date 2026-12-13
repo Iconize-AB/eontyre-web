@@ -14,7 +14,7 @@ export async function Logo({image, height, siteTitle}: {image: ImageData | null;
   const width = dimensions ? Math.round((dimensions.width / dimensions.height) * height) : height * 5
 
   return (
-    <Link href={localizedPath(locale, '/')} className="flex items-center">
+    <Link href={localizedPath(locale, '/')} className="flex flex-none items-center">
       {url ? (
         <Image src={url.url()} alt={siteTitle} width={width} height={height} style={{height, width: 'auto'}} />
       ) : (

@@ -5,6 +5,7 @@ export const bigCtaBlockFields = /* groq */ `
     eyebrow,
     heading,
     buttons[]{_key, ${buttonFields}},
+    showGlobe,
     image{${imageFields}},
     ${blockSettings}
   }

@@ -79,6 +79,7 @@ export function homePage(sections: unknown[]) {
         eyebrow: 'CONNECT WITH EONTYRE',
         heading: 'WORLD OF TIRES. Powered by Eontyre.',
         button: ['Request a demo', '/request-demo'],
+        showGlobe: true,
       }),
     ],
   )

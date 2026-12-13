@@ -6544,6 +6544,13 @@
           },
           "optional": true
         },
+        "showGlobe": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        },
         "image": {
           "type": "objectAttribute",
           "value": {

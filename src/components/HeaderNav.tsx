@@ -58,7 +58,7 @@ export function HeaderNav({logo, navItems, primaryCta}: HeaderNavProps) {
           <div className="flex items-center gap-3">
             <LanguageSwitcher className="hidden nav:block" />
             {primaryCta && (
-              <SmartLink link={primaryCta.link} data-cursor="cta" className={`${ctaLink} hidden sm:inline-flex`}>
+              <SmartLink link={primaryCta.link} data-cursor="cta" className={`${ctaLink} max-sm:hidden`}>
                 <RollingLabel>{primaryCta.label ?? ''}</RollingLabel>
               </SmartLink>
             )}
