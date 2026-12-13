@@ -2,6 +2,8 @@
 
 import {useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode} from 'react'
 
+import {Reveal} from '@/components/motion/Reveal'
+
 const STEP_MS = 5000
 
 // Fine grain over the glow, as an inline SVG so no extra request is needed.
@@ -100,7 +102,7 @@ export function WorkflowTabs({items, images}: WorkflowTabsProps) {
       onFocus={(event) => (holdRef.current.focus = event.target.matches(':focus-visible'))}
       onBlur={() => (holdRef.current.focus = false)}
     >
-      <div role="tablist" aria-orientation="vertical" className="flex flex-col">
+      <Reveal role="tablist" aria-orientation="vertical" className="flex flex-col">
         {items.map((item, index) => {
           const isActive = index === active
           return (
@@ -142,7 +144,7 @@ export function WorkflowTabs({items, images}: WorkflowTabsProps) {
             </button>
           )
         })}
-      </div>
+      </Reveal>
 
       <div
         id={`${id}-panel`}
@@ -161,8 +163,8 @@ export function WorkflowTabs({items, images}: WorkflowTabsProps) {
           <div
             key={items[index]?.key ?? index}
             aria-hidden={index !== active}
-            className={`absolute inset-0 transition-opacity duration-500 ease-in-out motion-reduce:transition-none ${
-              index === active ? 'opacity-100' : 'pointer-events-none opacity-0'
+            className={`absolute inset-0 transition-[opacity,filter] duration-1000 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+              index === active ? 'opacity-100 blur-none' : 'pointer-events-none opacity-0 blur-[20px]'
             }`}
           >
             {image}

@@ -2,6 +2,9 @@
 
 import {useId, useRef, useState, type KeyboardEvent, type ReactNode} from 'react'
 
+import {Collapse} from '@/components/motion/Collapse'
+import {Reveal} from '@/components/motion/Reveal'
+
 interface FaqGroupsProps {
   groups: {_key: string; title: string; questions: {_key: string; question: string; answer: string}[]}[]
   /** The card under the tabs (server-rendered). */
@@ -17,11 +20,13 @@ interface FaqGroupsProps {
 export function FaqGroups({groups, contact, aside}: FaqGroupsProps) {
   const [active, setActive] = useState(0)
   const [open, setOpen] = useState(-1)
+  const [switched, setSwitched] = useState(false)
   const id = useId()
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   const select = (index: number) => {
     setActive(index)
+    setSwitched(true)
     setOpen(-1)
   }
 
@@ -75,8 +80,9 @@ export function FaqGroups({groups, contact, aside}: FaqGroupsProps) {
         role="tabpanel"
         id={`${id}-panel`}
         aria-labelledby={`${id}-tab${active}`}
-        className="flex flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+        className="lg:col-start-2 lg:row-span-2 lg:row-start-1"
       >
+        <div key={active} className={`flex flex-col gap-4 ${switched ? 'swap-in' : ''}`}>
         {group?.questions.map((item, index) => {
           const isOpen = open === index
           const buttonId = `${id}-q${active}-${index}`
@@ -105,17 +111,18 @@ export function FaqGroups({groups, contact, aside}: FaqGroupsProps) {
                   </svg>
                 </button>
               </h3>
-              <div id={answerId} role="region" aria-labelledby={buttonId} hidden={!isOpen}>
-                <p className="mt-5 max-w-[560px] text-[16px] leading-[1.6] text-fg-muted">{item.answer}</p>
-              </div>
+              <Collapse open={isOpen} id={answerId} role="region" aria-labelledby={buttonId}>
+                <p className="pt-5 max-w-[560px] text-[16px] leading-[1.6] text-fg-muted">{item.answer}</p>
+              </Collapse>
             </div>
           )
         })}
+        </div>
       </div>
 
       {contact && <div className="lg:col-start-1 lg:row-start-2 lg:self-end">{contact}</div>}
 
-      {aside && <div className="relative min-h-[360px] overflow-hidden rounded-[24px] lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:min-h-0">{aside}</div>}
+      {aside && <div className="relative min-h-[360px] overflow-hidden rounded-[24px] lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:min-h-0"><Reveal className="absolute inset-0">{aside}</Reveal></div>}
     </div>
   )
 }

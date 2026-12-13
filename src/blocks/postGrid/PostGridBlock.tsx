@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import {stegaClean} from 'next-sanity'
 
+import {Reveal} from '@/components/motion/Reveal'
 import {SanityImage} from '@/components/SanityImage'
 import {Section} from '@/components/Section'
 import type {BlockOf} from '@/sanity/content-types'
@@ -32,10 +33,10 @@ export function PostGridBlock({block}: {block: Block}) {
         className="bg-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[clamp(520px,56vw,780px)] [mask-image:linear-gradient(to_bottom,#000_38%,transparent)]"
       />
       <div className="container-site pt-[clamp(72px,10vw,140px)] pb-[clamp(88px,11vw,160px)]">
-        <header className="mx-auto flex max-w-[935px] flex-col items-center gap-[18px] text-center">
+        <Reveal as="header" className="mx-auto flex max-w-[935px] flex-col items-center gap-[18px] text-center">
           {block.eyebrow && <p className="type-eyebrow text-fg">{block.eyebrow}</p>}
           <h2 className="type-title text-fg">{block.heading}</h2>
-        </header>
+        </Reveal>
         <PostGridList
           items={items}
           categories={categories}
@@ -63,7 +64,7 @@ function PostCard({post, readLabel}: {post: Post; readLabel: string | null}) {
       className="group card-surface flex h-full flex-col p-6 pb-[30px] transition-colors duration-200 hover:bg-surface-hover"
     >
       <div className="relative aspect-square overflow-hidden rounded-[12px] bg-bg">
-        <SanityImage image={post.mainImage} sizes="(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw" />
+        <SanityImage image={post.mainImage} sizes="(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw" className="transition-transform duration-[450ms] group-hover:scale-[1.025] motion-reduce:transition-none" />
       </div>
       <p className="type-eyebrow mt-[clamp(20px,2vw,30px)]">{post.category}</p>
       <h3 className="type-subtitle mt-[15px] text-fg">{post.title}</h3>

@@ -1,5 +1,6 @@
 import {stegaClean} from 'next-sanity'
 
+import {Reveal} from '@/components/motion/Reveal'
 import {Section} from '@/components/Section'
 import {SmartLink} from '@/components/SmartLink'
 import type {BlockOf} from '@/sanity/content-types'
@@ -24,14 +25,14 @@ export function PricingSetupBlock({block}: {block: Block}) {
         style={{backgroundImage: grain}}
       />
       <div className="container-site relative pt-[clamp(72px,9.7vw,140px)] pb-[clamp(56px,6vw,96px)]">
-        <div className="mx-auto mb-[clamp(36px,4.8vw,69px)] max-w-[850px] text-center">
+        <Reveal className="mx-auto mb-[clamp(36px,4.8vw,69px)] max-w-[850px] text-center">
           {block.eyebrow && <p className="type-eyebrow !text-fg mb-3.5">{block.eyebrow}</p>}
           <h2 className="type-title">{block.heading}</h2>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[581fr_787fr] lg:gap-6">
           {intro && (
-            <div className="flex flex-col rounded-[28px] border border-[#68442d] bg-[#080808] bg-[radial-gradient(at_0_100%,rgba(246,114,29,0.14),transparent_65%)] p-[clamp(22px,2.6vw,38px)]">
+            <Reveal effect="rise" className="flex flex-col rounded-[28px] border border-[#68442d] bg-[#080808] bg-[radial-gradient(at_0_100%,rgba(246,114,29,0.14),transparent_65%)] p-[clamp(22px,2.6vw,38px)]">
               {intro.eyebrow && <p className="text-[10px] leading-4 tracking-[0.16em] text-orange uppercase">{intro.eyebrow}</p>}
               <h3 className="mt-6 text-[clamp(32px,2.9vw,42px)] leading-[1.08] font-normal tracking-[-0.04em] whitespace-pre-line text-[#f5f5f5]">
                 {intro.heading}
@@ -66,11 +67,11 @@ export function PricingSetupBlock({block}: {block: Block}) {
                 )}
                 {intro.note && <p className="mt-3.5 max-w-[503px] text-[11px] leading-[18.7px] text-[#888]">{intro.note}</p>}
               </div>
-            </div>
+            </Reveal>
           )}
 
           {configurator && (
-            <div className="rounded-[28px] border border-[#333] bg-[#0b0b0b] p-[clamp(20px,2.2vw,32px)]">
+            <Reveal effect="rise" className="rounded-[28px] border border-[#333] bg-[#0b0b0b] p-[clamp(20px,2.2vw,32px)]">
               <SetupConfigurator
                 {...stegaClean({
                   title: configurator.title ?? '',
@@ -104,7 +105,7 @@ export function PricingSetupBlock({block}: {block: Block}) {
                   },
                 })}
               />
-            </div>
+            </Reveal>
           )}
         </div>
       </div>

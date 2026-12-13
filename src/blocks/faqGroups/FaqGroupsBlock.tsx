@@ -1,6 +1,7 @@
 import {stegaClean} from 'next-sanity'
 
 import {Button} from '@/components/Button'
+import {Reveal} from '@/components/motion/Reveal'
 import {SanityImage} from '@/components/SanityImage'
 import {Section} from '@/components/Section'
 import type {BlockOf} from '@/sanity/content-types'
@@ -36,10 +37,10 @@ export function FaqGroupsBlock({block}: {block: Block}) {
   return (
     <Section settings={block}>
       <div className="container-site">
-        <div className="mb-10 md:mb-14">
+        <Reveal className="mb-10 origin-left md:mb-14">
           {block.label && <p className="type-eyebrow mb-5">{block.label}</p>}
           <h2 className="type-title max-w-[770px]">{block.heading}</h2>
-        </div>
+        </Reveal>
         <FaqGroups
           groups={groups}
           contact={

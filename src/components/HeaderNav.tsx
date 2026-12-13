@@ -8,6 +8,7 @@ import {useDictionary} from '@/i18n/LocaleProvider'
 import {pathWithoutLocale} from '@/i18n/paths'
 import type {NavItemData} from '@/sanity/content-types'
 
+import {RollingLabel} from './motion/RollingLabel'
 import {SmartLink} from './SmartLink'
 
 interface HeaderNavProps {
@@ -21,7 +22,7 @@ const navLink =
   'whitespace-nowrap text-[14px] text-fg-muted transition-colors duration-150 hover:text-fg aria-[current=page]:text-fg'
 
 const ctaLink =
-  'inline-flex h-[46px] items-center whitespace-nowrap rounded-full bg-accent px-5 text-[14px] font-medium text-on-accent transition-colors duration-150 hover:bg-accent-hover'
+  'rolling inline-flex h-[46px] items-center whitespace-nowrap rounded-full bg-accent px-5 text-[14px] font-medium text-on-accent'
 
 /** The floating menu pill. It stays at the top while the page scrolls. */
 export function HeaderNav({logo, navItems, primaryCta}: HeaderNavProps) {
@@ -57,8 +58,8 @@ export function HeaderNav({logo, navItems, primaryCta}: HeaderNavProps) {
           <div className="flex items-center gap-3">
             <LanguageSwitcher className="hidden nav:block" />
             {primaryCta && (
-              <SmartLink link={primaryCta.link} className={`${ctaLink} hidden sm:inline-flex`}>
-                {primaryCta.label}
+              <SmartLink link={primaryCta.link} data-cursor="cta" className={`${ctaLink} hidden sm:inline-flex`}>
+                <RollingLabel>{primaryCta.label ?? ''}</RollingLabel>
               </SmartLink>
             )}
             <button
@@ -83,7 +84,7 @@ export function HeaderNav({logo, navItems, primaryCta}: HeaderNavProps) {
               <LanguageSwitcher labels="full" />
               {primaryCta && (
                 <SmartLink link={primaryCta.link} className={ctaLink}>
-                  {primaryCta.label}
+                  <RollingLabel>{primaryCta.label ?? ''}</RollingLabel>
                 </SmartLink>
               )}
             </div>

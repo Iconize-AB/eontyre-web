@@ -1,4 +1,5 @@
 import {RichText} from '@/components/RichText'
+import {Reveal} from '@/components/motion/Reveal'
 import {Section} from '@/components/Section'
 import {getDictionary} from '@/i18n/server'
 import type {BlockOf} from '@/sanity/content-types'
@@ -39,7 +40,9 @@ export async function FaqBlock({block}: {block: Block}) {
   return (
     <Section settings={block}>
       <div className="container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-start gap-x-16 gap-y-10">
-        <h2 className="type-title">{block.heading || dictionary.faq.heading}</h2>
+        <Reveal>
+          <h2 className="type-title">{block.heading || dictionary.faq.heading}</h2>
+        </Reveal>
         <FaqList
           questions={items.map((item) => item.question)}
           answers={items.map((item) => (

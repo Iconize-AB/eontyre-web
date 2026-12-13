@@ -1,5 +1,6 @@
 import {stegaClean} from 'next-sanity'
 
+import {Reveal} from '@/components/motion/Reveal'
 import {SanityImage} from '@/components/SanityImage'
 import {Section} from '@/components/Section'
 import type {BlockOf} from '@/sanity/content-types'
@@ -41,16 +42,15 @@ export function ModuleCarouselBlock({block}: {block: Block}) {
   return (
     <Section settings={block}>
       <div className="container-site">
-        <div className="mx-auto mb-12 flex max-w-[940px] flex-col items-center gap-5 text-center md:mb-16">
+        <Reveal className="mx-auto mb-12 flex max-w-[940px] flex-col items-center gap-5 text-center md:mb-16">
           {block.label && <p className="type-eyebrow">{block.label}</p>}
           <h2 className="type-title">{block.heading}</h2>
-        </div>
+        </Reveal>
         <Carousel
           slides={slides}
           ariaLabel={stegaClean(block.heading)}
           previousLabel={stegaClean(block.previousLabel)}
           nextLabel={stegaClean(block.nextLabel)}
-          controls="footer"
           trackClassName="gap-4 md:gap-6"
           slideClassName="w-[88%] sm:w-[min(792px,88%)]"
         />

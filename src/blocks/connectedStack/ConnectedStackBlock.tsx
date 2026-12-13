@@ -1,3 +1,4 @@
+import {Reveal} from '@/components/motion/Reveal'
 import {SanityImage} from '@/components/SanityImage'
 import {Section} from '@/components/Section'
 import type {BlockOf} from '@/sanity/content-types'
@@ -25,10 +26,10 @@ export function ConnectedStackBlock({block}: {block: Block}) {
       className={`${flushTop ? '' : 'pt-[clamp(72px,9vw,130px)]'} pb-[clamp(64px,7.6vw,110px)]`}
     >
       <div className="container-site">
-        <div className="mx-auto flex max-w-[935px] flex-col items-center text-center">
+        <Reveal className="mx-auto flex max-w-[935px] flex-col items-center text-center">
           {label ? <p className="type-eyebrow">{label}</p> : null}
           <h2 className="type-title mt-5 text-fg">{heading}</h2>
-        </div>
+        </Reveal>
 
         <div
           className="relative mt-[clamp(40px,4.2vw,60px)] h-[clamp(460px,79vw,1100px)] overflow-hidden rounded-[24px]"
@@ -40,7 +41,9 @@ export function ConnectedStackBlock({block}: {block: Block}) {
             style={{backgroundImage: GRAIN, backgroundSize: '220px 220px'}}
           />
           <div className="absolute left-1/2 top-1/2 aspect-square w-[87%] -translate-x-1/2 -translate-y-1/2 max-md:w-[115%]">
-            <SanityImage image={image} sizes="(min-width: 1440px) 1210px, 90vw" fit="contain" />
+            <Reveal className="absolute inset-0">
+              <SanityImage image={image} sizes="(min-width: 1440px) 1210px, 90vw" fit="contain" />
+            </Reveal>
           </div>
           <AiComposer prompts={prompts} label={composerLabel ?? ''} placeholder={placeholder ?? ''} />
         </div>

@@ -1,3 +1,4 @@
+import {Reveal} from '@/components/motion/Reveal'
 import {SanityImage} from '@/components/SanityImage'
 import {Section} from '@/components/Section'
 import type {BlockOf} from '@/sanity/content-types'
@@ -20,10 +21,10 @@ export function WorkflowTabsBlock({block}: {block: Block}) {
       className={`${flushTop ? '' : 'pt-[clamp(72px,9vw,130px)]'} pb-[clamp(64px,7.6vw,110px)]`}
     >
       <div className="container-site">
-        <div className="mx-auto flex max-w-[935px] flex-col items-center text-center">
+        <Reveal className="mx-auto flex max-w-[935px] flex-col items-center text-center">
           {label ? <p className="type-eyebrow">{label}</p> : null}
           <h2 className="type-title mt-5 text-fg">{heading}</h2>
-        </div>
+        </Reveal>
 
         {items.length ? (
           <div className="mt-[clamp(40px,4.2vw,60px)]">

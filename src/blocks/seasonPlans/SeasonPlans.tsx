@@ -2,6 +2,8 @@
 
 import {useState} from 'react'
 
+import {Reveal} from '@/components/motion/Reveal'
+import {RollingLabel} from '@/components/motion/RollingLabel'
 import {SmartLink} from '@/components/SmartLink'
 import type {LinkData} from '@/sanity/content-types'
 
@@ -42,11 +44,18 @@ export function SeasonPlans({label, heading, winterLabel, summerLabel, unit, pla
   return (
     <div className="container-site">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-6 md:mb-14">
-        <div className="min-w-0 flex-1 basis-[420px]">
+        <Reveal className="min-w-0 flex-1 origin-left basis-[420px]">
           {label && <p className="type-eyebrow mb-5">{label}</p>}
           <h2 className="type-title max-w-[940px]">{heading}</h2>
-        </div>
-        <div className="flex flex-none gap-1 rounded-full border border-[#3b3b3b] bg-surface p-1">
+        </Reveal>
+        <div className="relative grid flex-none grid-cols-2 rounded-full border border-[#3b3b3b] bg-surface p-1">
+          {/* The light pill that slides to the chosen season. */}
+          <span
+            aria-hidden="true"
+            className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-accent transition-transform duration-450 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
+              season === 'summer' ? 'translate-x-full' : ''
+            }`}
+          />
           {options.map((option) => {
             const active = season === option.value
             return (
@@ -55,8 +64,8 @@ export function SeasonPlans({label, heading, winterLabel, summerLabel, unit, pla
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSeason(option.value)}
-                className={`h-[42px] min-w-[84px] cursor-pointer rounded-full px-4 text-[13px] transition-colors duration-150 ${
-                  active ? 'bg-accent text-on-accent' : 'text-fg-muted hover:text-fg'
+                className={`relative h-[42px] min-w-[84px] cursor-pointer rounded-full px-4 text-[13px] transition-colors duration-150 ${
+                  active ? 'text-on-accent' : 'text-fg-muted hover:text-fg'
                 }`}
               >
                 {option.label}
@@ -71,7 +80,8 @@ export function SeasonPlans({label, heading, winterLabel, summerLabel, unit, pla
           const highlighted = Boolean(plan.highlighted)
           const line = season === 'winter' ? plan.winterText : plan.summerText
           return (
-            <li
+            <Reveal
+              as="li"
               key={plan._key}
               className={`relative flex flex-col gap-6 rounded-[24px] p-7 ${highlighted ? 'bg-glow' : 'bg-surface'}`}
             >
@@ -106,14 +116,15 @@ export function SeasonPlans({label, heading, winterLabel, summerLabel, unit, pla
               {plan.buttonLabel && (
                 <SmartLink
                   link={plan.buttonLink}
-                  className={`mt-auto flex h-[61px] items-center justify-center rounded-full px-7 text-[13px] transition-colors duration-150 ${
-                    highlighted ? 'bg-accent text-on-accent hover:bg-accent-hover' : 'bg-bg text-fg hover:bg-white/10'
+                  data-cursor="cta"
+                  className={`rolling mt-auto flex h-[61px] items-center justify-center rounded-full px-7 text-[13px] ${
+                    highlighted ? 'bg-accent text-on-accent' : 'bg-bg text-fg'
                   }`}
                 >
-                  {plan.buttonLabel}
+                  <RollingLabel>{plan.buttonLabel}</RollingLabel>
                 </SmartLink>
               )}
-            </li>
+            </Reveal>
           )
         })}
       </ul>

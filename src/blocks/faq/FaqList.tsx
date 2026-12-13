@@ -2,6 +2,8 @@
 
 import {useId, useState, type ReactNode} from 'react'
 
+import {Collapse} from '@/components/motion/Collapse'
+
 interface FaqListProps {
   questions: string[]
   /** Server-rendered answers, in the same order as `questions`. */
@@ -40,9 +42,9 @@ export function FaqList({questions, answers, openFirst}: FaqListProps) {
                 </span>
               </button>
             </h3>
-            <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!isOpen} className="max-w-[620px] pb-6">
-              {answers[index]}
-            </div>
+            <Collapse open={isOpen} id={panelId} role="region" aria-labelledby={buttonId}>
+              <div className="max-w-[620px] pb-6">{answers[index]}</div>
+            </Collapse>
           </li>
         )
       })}

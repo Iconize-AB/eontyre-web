@@ -4,6 +4,7 @@ import {stegaClean} from 'next-sanity'
 import {useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode} from 'react'
 
 import {SanityImage} from '@/components/SanityImage'
+import {Reveal} from '@/components/motion/Reveal'
 import {SmartLink} from '@/components/SmartLink'
 import type {BlockOf, ImageData} from '@/sanity/content-types'
 
@@ -275,10 +276,10 @@ export function IntegrationMarket({block, children}: IntegrationMarketProps) {
 
       {filtered.length > 0 ? (
         <ul className="grid grid-cols-1 gap-4 @min-[521px]:grid-cols-2 @min-[851px]:grid-cols-3">
-          {filtered.map((connection) => {
+          {filtered.map((connection, index) => {
             const title = categoryTitle(connection.categoryId)
             return (
-              <li key={connection._id} className="flex">
+              <Reveal as="li" effect="rise" delay={(index % 3) * 50} key={connection._id} className="flex">
                 <article
                   className={`${markCard} group relative flex min-h-[280px] w-full flex-col overflow-hidden rounded-[24px] border border-[#2c2c2c] bg-[linear-gradient(150deg,rgba(40,40,40,0.45),rgba(6,6,6,0.96)_76%)] p-[25px] hover:border-[#6b452e] motion-safe:hover:-translate-y-[3px] @min-[521px]:min-h-[290px] @min-[521px]:p-[26px]`}
                 >
@@ -306,7 +307,7 @@ export function IntegrationMarket({block, children}: IntegrationMarketProps) {
                     </button>
                   </div>
                 </article>
-              </li>
+              </Reveal>
             )
           })}
         </ul>

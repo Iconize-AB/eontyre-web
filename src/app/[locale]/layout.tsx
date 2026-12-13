@@ -5,6 +5,7 @@ import {VisualEditing} from 'next-sanity/visual-editing'
 import {Suspense} from 'react'
 
 import {SiteFooter, SiteHeader} from '@/components/SiteChrome'
+import {Cursor} from '@/components/motion/Cursor'
 import {isLocale, localeIds, localeInfo} from '@/i18n/config'
 import {getDictionaryFor} from '@/i18n/dictionaries'
 import {LocaleProvider} from '@/i18n/LocaleProvider'
@@ -45,6 +46,7 @@ export default async function LocaleLayout({children, params}: LayoutProps<'/[lo
             <SiteFooter draft={isDraftMode} />
           </Suspense>
         </LocaleProvider>
+        <Cursor />
         <SanityLive includeDrafts={isDraftMode} />
         {isDraftMode && <VisualEditing />}
       </body>

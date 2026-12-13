@@ -1,3 +1,4 @@
+import {Reveal} from '@/components/motion/Reveal'
 import {Section} from '@/components/Section'
 import type {BlockOf} from '@/sanity/content-types'
 
@@ -29,14 +30,14 @@ export function NextStepsBlock({block}: {block: Block}) {
 
         <ol className="grid grid-cols-1 gap-4 md:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] md:gap-5">
           {items.map((item, index) => (
-            <li key={item._key} className="rounded-[24px] border border-[#333] bg-[#0b0b0b] p-7">
+            <Reveal as="li" effect="rise" delay={index * 50} key={item._key} className="rounded-[24px] border border-[#333] bg-[#0b0b0b] p-7">
               <p className="text-[11px] tracking-[0.09em] text-orange uppercase">
                 {String(index + 1).padStart(2, '0')}
                 {block.label ? ` / ${block.label}` : ''}
               </p>
               <h3 className="mt-[27px] text-[23px] leading-[1.25] font-normal tracking-[-0.03em] text-[#f5f5f5]">{item.title}</h3>
               {item.body && <p className="mt-3 text-[13px] leading-[23.4px] text-fg-subtle">{item.body}</p>}
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

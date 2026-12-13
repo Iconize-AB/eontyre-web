@@ -290,3 +290,242 @@
     scroll-margin-top: 80px;
   }
 }
+
+/* ---- Motion. Timings follow the design; reduced motion turns all of it off (end of this file). ---- */
+
+/* The reveal effects start scaled up or moved, which must never add a horizontal scrollbar. */
+main {
+  overflow-x: clip;
+}
+
+/* Reveal: the starting look applies only when JavaScript can bring the element back. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal="scale"] {
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-reveal="scale"]:not([data-shown]) {
+    transform: scale(1.1);
+  }
+
+  [data-reveal="rise"] {
+    transition:
+      opacity 0.45s ease-out,
+      transform 0.45s ease-out;
+  }
+
+  [data-reveal="rise"]:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  .wordmark path {
+    transform: translateY(180px);
+  }
+
+  .wordmark[data-shown] path {
+    transform: none;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Buttons whose text rolls over on hover. See RollingLabel. */
+.rolling {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rolling::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #b5b5b3;
+  transform: translateY(101%);
+}
+
+.rolling-window {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.rolling-label,
+.rolling-copy {
+  display: block;
+}
+
+.rolling-copy {
+  position: absolute;
+  inset: 0;
+  color: #080808;
+  transform: translateY(115%);
+  pointer-events: none;
+}
+
+.rolling::before,
+.rolling-label,
+.rolling-copy {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rolling:hover::before,
+  .rolling:hover .rolling-copy {
+    transform: translateY(0);
+  }
+
+  .rolling:hover .rolling-label {
+    transform: translateY(-115%);
+  }
+}
+
+/* Home hero: the text settles and the laptop slides up as the intro curtain lifts. */
+.hero-copy {
+  animation: hero-copy 1.68s cubic-bezier(0.655, 0, 0.01, 1) both;
+}
+
+.hero-laptop {
+  animation: hero-laptop 1.68s cubic-bezier(0.655, 0, 0.01, 1) both;
+}
+
+@keyframes hero-copy {
+  from {
+    transform: translateY(32px) scale(1.1);
+  }
+}
+
+@keyframes hero-laptop {
+  from {
+    transform: translateY(130px);
+  }
+}
+
+/* Intro curtain on the home page. See Intro. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg);
+  pointer-events: none;
+  animation: intro-curtain 1.85s linear both;
+}
+
+.intro-mark {
+  width: 200px;
+  animation: intro-mark 1.85s linear both;
+}
+
+.intro path {
+  animation: intro-letter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes intro-curtain {
+  0%,
+  75% {
+    clip-path: inset(0);
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+  }
+
+  100% {
+    clip-path: inset(0 0 100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-mark {
+  0% {
+    transform: scale(4);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.05, 1);
+  }
+
+  50%,
+  64% {
+    transform: scale(1);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
+  }
+
+  100% {
+    transform: translateY(-65vh) scale(1.4);
+  }
+}
+
+@keyframes intro-letter {
+  from {
+    transform: translateY(180px);
+  }
+}
+
+/* Stories: the quote builds up word by word while a panel wipes across the photo. */
+.story-word {
+  display: inline-block;
+  animation: story-word 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes story-word {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(3px);
+  }
+}
+
+.story-wipe {
+  transform: translateX(-101%);
+  animation: story-wipe 0.52s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes story-wipe {
+  from {
+    transform: translateX(-101%);
+  }
+
+  to {
+    transform: translateX(101%);
+  }
+}
+
+/* Content that is swapped in place, such as the questions of another group. */
+.swap-in {
+  animation: swap-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(5px);
+  }
+}
+
+/* Draggable rows fade out at the edge there is more to see. */
+@media (hover: hover) and (pointer: fine) {
+  .drag-row {
+    cursor: grab;
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-left, 0%), #000 var(--fade-right, 100%), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+
+  .hero-copy,
+  .hero-laptop,
+  .story-word,
+  .story-wipe,
+  .swap-in {
+    animation: none;
+  }
+
+  .rolling::before,
+  .rolling-label,
+  .rolling-copy {
+    transition: none;
+  }
+}

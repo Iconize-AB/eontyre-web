@@ -5,10 +5,14 @@ import type {SettingsData} from '@/sanity/content-types'
 import {cachedSanity, getDraftFetchOptions, publishedFetchOptions} from '@/sanity/live'
 import {getLocale} from '@/i18n/server'
 import {i18nParams} from '@/sanity/params'
+import {imageUrl} from '@/sanity/image'
 import {SETTINGS_QUERY} from '@/sanity/queries'
+import {splitSvgLetters} from '@/lib/svg-letters'
 
 import {HeaderNav} from './HeaderNav'
 import {Logo} from './Logo'
+import {Intro} from './motion/Intro'
+import {Wordmark} from './motion/Wordmark'
 import {NewsletterForm} from './NewsletterForm'
 import {SanityImage} from './SanityImage'
 import {SmartLink} from './SmartLink'
@@ -24,6 +28,27 @@ async function getSettings(draft: boolean) {
   const locale = await getLocale()
   const {data} = await cachedSanity({query: SETTINGS_QUERY, params: i18nParams(locale), ...options})
   return data as SettingsData | null
+}
+
+/** The letters of an SVG logo in Sanity, or null for other images. An asset's address never changes content. */
+async function getLogoLetters(url: string) {
+  'use cache'
+  cacheLife('max')
+  const response = await fetch(url)
+  return response.ok ? splitSvgLetters(await response.text()) : null
+}
+
+async function lettersOf(image: SettingsData['logo'] | null) {
+  if (!image?.asset?._id?.endsWith('-svg')) return null
+  const url = imageUrl(image)?.url().split('?')[0]
+  return url ? getLogoLetters(url) : null
+}
+
+/** The opening animation on the home page, drawn from the logo in Site settings. */
+export async function SiteIntro() {
+  const settings = await getSettings(false)
+  const letters = await lettersOf(settings?.logo ?? null)
+  return letters && <Intro {...letters} />
 }
 
 export async function SiteHeader({draft}: {draft: boolean}) {
@@ -69,6 +94,7 @@ export async function SiteFooter({draft}: {draft: boolean}) {
   const copyright = settings.legal?.copyright?.replace('{year}', String(await currentYear()))
   const wordmark = settings.footerWordmark?.asset ? settings.footerWordmark : settings.logo
   const wordmarkSize = wordmark?.asset?.metadata?.dimensions
+  const letters = await lettersOf(wordmark)
   const newsletter = settings.newsletter
 
   return (
@@ -105,7 +131,7 @@ export async function SiteFooter({draft}: {draft: boolean}) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={socialNames[platform]}
-                        className="flex size-9 items-center justify-center rounded-full border border-white/15 text-fg-muted transition-colors duration-150 hover:border-white/40 hover:text-fg"
+                        className="flex size-9 items-center justify-center rounded-full border border-white/15 text-fg-muted transition-colors duration-200 hover:border-orange hover:bg-[#161616] hover:text-orange"
                       >
                         <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
                           <path d={socialPaths[platform]} />
@@ -126,11 +152,13 @@ export async function SiteFooter({draft}: {draft: boolean}) {
           <div className="absolute inset-0 bg-linear-to-b from-bg via-bg/40 to-transparent" />
         </div>
         <div className="container-site relative z-10 pt-[clamp(32px,6vw,80px)]">
-          {wordmark?.asset && wordmarkSize && (
+          {letters ? (
+            <Wordmark {...letters} title={siteTitle} />
+          ) : wordmark?.asset && wordmarkSize ? (
             <div className="relative w-full" style={{aspectRatio: `${wordmarkSize.width} / ${wordmarkSize.height}`}}>
               <SanityImage image={wordmark} sizes="1488px" fit="contain" />
             </div>
-          )}
+          ) : null}
           <div className="mt-[clamp(32px,6vw,80px)] flex flex-wrap justify-between gap-4 pb-[26px] text-[13px] text-fg-subtle">
             <span className="flex flex-wrap gap-x-6 gap-y-1">
               {copyright && <span>{copyright}</span>}

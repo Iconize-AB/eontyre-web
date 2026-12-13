@@ -66,6 +66,7 @@ export function NewsletterForm({submitLabel, successHeading}: Props) {
         <button
           type="submit"
           disabled={status === 'sending'}
+          data-cursor="plus"
           className="h-[46px] cursor-pointer rounded-full bg-accent px-5 text-[14px] font-medium whitespace-nowrap text-on-accent transition-colors duration-150 hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70"
         >
           {submitLabel}
