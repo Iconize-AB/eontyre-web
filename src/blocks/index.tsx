@@ -2,6 +2,12 @@ import type {ComponentType} from 'react'
 
 import type {BlockOf, PageBlock} from '@/sanity/content-types'
 
+import {GlobeHeroBlock} from './globeHero/GlobeHeroBlock'
+import {LiveStatsBlock} from './liveStats/LiveStatsBlock'
+import {SplitFeatureBlock} from './splitFeature/SplitFeatureBlock'
+import {LogoWallBlock} from './logoWall/LogoWallBlock'
+import {LatestPostsBlock} from './latestPosts/LatestPostsBlock'
+import {TeamBlock} from './team/TeamBlock'
 import {BigCtaBlock} from './bigCta/BigCtaBlock'
 import {HeroSceneBlock} from './heroScene/HeroSceneBlock'
 import {PlatformBlock} from './platform/PlatformBlock'
@@ -44,6 +50,12 @@ type BlockProps<T extends PageBlock['_type']> = {block: BlockOf<T>; isFirst: boo
 
 const components: {[T in PageBlock['_type']]: ComponentType<BlockProps<T>>} = {
   heroBlock: HeroBlock,
+  globeHeroBlock: GlobeHeroBlock,
+  liveStatsBlock: LiveStatsBlock,
+  splitFeatureBlock: SplitFeatureBlock,
+  logoWallBlock: LogoWallBlock,
+  latestPostsBlock: LatestPostsBlock,
+  teamBlock: TeamBlock,
   bigCtaBlock: BigCtaBlock,
   heroSceneBlock: HeroSceneBlock,
   platformBlock: PlatformBlock,
@@ -80,7 +92,7 @@ const components: {[T in PageBlock['_type']]: ComponentType<BlockProps<T>>} = {
 export function Blocks({blocks, context}: {blocks: PageBlock[] | null | undefined; context?: BlocksContext}) {
   if (!blocks?.length) return null
 
-  return blocks.map((block, index) => {
+  return blocks.filter((block) => !block.hideOnSite).map((block, index) => {
     const Component = components[block._type] as ComponentType<BlockProps<typeof block._type>> | undefined
     if (!Component) return null
     return <Component key={block._key} block={block} isFirst={index === 0} context={context} />

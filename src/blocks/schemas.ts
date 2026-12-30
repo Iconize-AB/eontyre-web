@@ -1,3 +1,11 @@
+import {defineField} from 'sanity'
+
+import {globeHeroBlock} from './globeHero/schema'
+import {liveStatsBlock} from './liveStats/schema'
+import {splitFeatureBlock} from './splitFeature/schema'
+import {logoWallBlock} from './logoWall/schema'
+import {latestPostsBlock} from './latestPosts/schema'
+import {teamBlock} from './team/schema'
 import {bigCtaBlock} from './bigCta/schema'
 import {heroSceneBlock} from './heroScene/schema'
 import {platformBlock} from './platform/schema'
@@ -36,8 +44,26 @@ import {textMediaBlock} from './textMedia/schema'
  * To add a block: create `src/blocks/<name>/` with schema.ts, query.ts and a
  * component, then register it here and in `./index.tsx` and `./query.ts`.
  */
+/** Every block can be switched off without deleting it, e.g. while its claims are being checked. */
+const hideField = defineField({
+  name: 'hideOnSite',
+  title: 'Hide on the website',
+  type: 'boolean',
+  group: 'style',
+  description: 'The block stays here in the Studio but is not shown on the site.',
+  initialValue: false,
+})
+
+const withHideField = <T extends {fields: unknown[]}>(schema: T): T => ({...schema, fields: [...schema.fields, hideField]})
+
 export const blockSchemas = [
   // The redesign (new blocks first)
+  globeHeroBlock,
+  liveStatsBlock,
+  splitFeatureBlock,
+  logoWallBlock,
+  latestPostsBlock,
+  teamBlock,
   bigCtaBlock,
   heroSceneBlock,
   platformBlock,
@@ -75,6 +101,6 @@ export const blockSchemas = [
   faqBlock,
   formBlock,
   ctaBannerBlock,
-]
+].map(withHideField)
 
 export const blockTypeNames = blockSchemas.map((schema) => schema.name)

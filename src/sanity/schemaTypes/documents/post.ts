@@ -23,7 +23,7 @@ export const post = defineType({
       title: 'Slug',
       type: 'slug',
       group: 'content',
-      description: 'The post lives at /blog/{slug}.',
+      description: 'The post lives at /news/{slug}.',
       options: {source: 'title', maxLength: 96, isUnique: isUniqueInLanguage},
       validation: (rule) => rule.required(),
     }),

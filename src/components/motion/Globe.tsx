@@ -15,17 +15,37 @@ const ENTRANCE_MS = 3500
 
 const VERTEX = `#version 300 es
 in vec3 place;
-in vec2 traits; // x: random 0–1, y: 1 on a coast
+in vec3 traits; // x: random 0–1, y: 1 on a coast, z: 1 on land
 uniform mat3 turn;
 uniform vec2 scale;
-uniform float dot_size, form, time, hover;
+uniform float dot_size, form, time, hover, morph;
 uniform vec3 pointer;
 out vec3 tone;
+
+const float PI = 3.14159265;
+
+/** Where this dot sits on the tyre: around the wheel by longitude, around the profile by latitude. */
+vec3 tyre(vec3 q) {
+  float around = atan(q.x, q.z) + time * 0.25;
+  float profile = asin(clamp(q.y, -1.0, 1.0)) * 2.0;
+  float outward = cos(profile);
+  // Grooves in the tread, which faces outward.
+  float groove = outward > 0.35 && sin(around * 38.0 + sin(profile * 3.0) * 1.2) > 0.55 ? 0.9 : 1.0;
+  float radius = 0.56 + 0.27 * outward * groove;
+  vec3 t = vec3(radius * cos(around), radius * sin(around), 0.24 * sin(profile));
+  // Turned to show both the tread and the sidewall.
+  float a = -0.62, b = 0.28;
+  t = vec3(t.x * cos(a) + t.z * sin(a), t.y, -t.x * sin(a) + t.z * cos(a));
+  return vec3(t.x, t.y * cos(b) - t.z * sin(b), t.y * sin(b) + t.z * cos(b));
+}
 
 void main() {
   // Dots grow out from the middle, some a little later than others.
   float grown = 1.0 - pow(1.0 - clamp(form * 1.5 - traits.x * 0.5, 0.0, 1.0), 3.0);
-  vec3 p = turn * place * grown;
+  float m = smoothstep(0.0, 1.0, clamp(morph * 1.5 - traits.x * 0.5, 0.0, 1.0));
+  vec3 p = mix(turn * place * grown, tyre(place), m);
+  // Ocean dots only take part in the tyre.
+  float present = mix(traits.z, 1.0, m);
 
   // A ripple in orange around the mouse, on the near side only.
   float away = distance(p, pointer);
@@ -34,11 +54,11 @@ void main() {
 
   float near = smoothstep(-0.12, 0.2, p.z);
   vec3 grey = vec3(0.24) * mix(0.22, 1.0, near) * mix(0.72, 1.05, fract(traits.x * 3.7));
-  tone = mix(grey, vec3(0.85, 0.36, 0.04), ripple * 0.5) * smoothstep(0.0, 0.35, grown);
+  tone = mix(grey, vec3(0.85, 0.36, 0.04), ripple * 0.5) * smoothstep(0.0, 0.35, grown) * present;
 
   float depth = 4.0 / (4.0 - p.z);
   gl_Position = vec4(p.xy * scale * depth, 0.0, 1.0);
-  gl_PointSize = dot_size * depth * mix(0.45, 1.05, fract(traits.x * 7.3)) * (1.0 + 0.5 * traits.y) * (1.0 + 0.3 * ripple);
+  gl_PointSize = present * dot_size * depth * mix(0.45, 1.05, fract(traits.x * 7.3)) * (1.0 + 0.5 * traits.y) * (1.0 + 0.3 * ripple);
 }`
 
 const FRAGMENT = `#version 300 es
@@ -54,8 +74,8 @@ void main() {
 /** A random-looking number from 0 to 1 that is the same on every visit. */
 const noise = (seed: number) => Math.abs(Math.sin(seed * 12.9898) * 43758.5453) % 1
 
-/** Evenly spread dots on the land part of a sphere: x, y, z, random, coast. */
-async function landDots(count: number) {
+/** Evenly spread dots on a sphere: x, y, z, random, coast, land. Ocean dots are only kept for the tyre. */
+async function sphereDots(count: number, withOcean: boolean) {
   const image = new Image()
   image.src = LAND_MAP
   await image.decode()
@@ -78,11 +98,15 @@ async function landDots(count: number) {
     const [x, z] = [Math.sin(angle) * radius, Math.cos(angle) * radius]
     const column = Math.floor((Math.atan2(x, z) / (2 * Math.PI) + 0.5) * width)
     const row = Math.floor((Math.acos(y) / Math.PI) * height)
-    if (!isLand(column, row)) continue
+    const land = isLand(column, row)
+    if (!land) {
+      if (withOcean) dots.push(x, y, z, noise(i + 0.25), 0, 0)
+      continue
+    }
     // About one degree away; wider near the poles, where the map is stretched.
     const reach = Math.round(4 / Math.max(radius, 0.15))
     const coast = !isLand(column - reach, row) || !isLand(column + reach, row) || !isLand(column, row - 4) || !isLand(column, row + 4)
-    dots.push(x, y, z, noise(i + 0.25), coast ? 1 : 0)
+    dots.push(x, y, z, noise(i + 0.25), coast ? 1 : 0, 1)
   }
   return new Float32Array(dots)
 }
@@ -104,9 +128,10 @@ function createProgram(gl: WebGL2RenderingContext) {
 
 /**
  * A slowly turning globe of dots that fills its positioned parent. The mouse leaves an orange ripple and can drag it.
+ * With `morph`, it turns into a tyre while the nearest `[data-morph-track]` ancestor scrolls by.
  * Decorative: it only loads and runs while near the screen, and stands still with reduced motion.
  */
-export function Globe({className = ''}: {className?: string}) {
+export function Globe({className = '', morph = false}: {className?: string; morph?: boolean}) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -120,8 +145,9 @@ export function Globe({className = ''}: {className?: string}) {
         if (!entries.some((entry) => entry.isIntersecting)) return
         observer.disconnect()
         // Phones get fewer dots; they are also closer together there.
-        const dots = await landDots(window.innerWidth < 768 ? 45000 : 90000).catch(() => null)
-        if (dots && !cancelled) stop = run(canvas, dots)
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        const dots = await sphereDots(window.innerWidth < 768 ? 45000 : 90000, morph && !still).catch(() => null)
+        if (dots && !cancelled) stop = run(canvas, dots, morph && !still)
       },
       {rootMargin: '400px'},
     )
@@ -131,13 +157,13 @@ export function Globe({className = ''}: {className?: string}) {
       observer.disconnect()
       stop?.()
     }
-  }, [])
+  }, [morph])
 
   return <canvas ref={ref} aria-hidden="true" className={`cursor-grab touch-pan-y active:cursor-grabbing ${className}`} />
 }
 
 /** Draws the globe until the returned function is called. Without WebGL 2 nothing is drawn. */
-function run(canvas: HTMLCanvasElement, dots: Float32Array) {
+function run(canvas: HTMLCanvasElement, dots: Float32Array, morphs: boolean) {
   const gl = canvas.getContext('webgl2', {alpha: true, antialias: false, depth: false, powerPreference: 'low-power'})
   const program = gl && createProgram(gl)
   if (!gl || !program) return () => {}
@@ -147,17 +173,17 @@ function run(canvas: HTMLCanvasElement, dots: Float32Array) {
   gl.bufferData(gl.ARRAY_BUFFER, dots, gl.STATIC_DRAW)
   for (const [name, size, offset] of [
     ['place', 3, 0],
-    ['traits', 2, 12],
+    ['traits', 3, 12],
   ] as const) {
     const location = gl.getAttribLocation(program, name)
     gl.enableVertexAttribArray(location)
-    gl.vertexAttribPointer(location, size, gl.FLOAT, false, 20, offset)
+    gl.vertexAttribPointer(location, size, gl.FLOAT, false, 24, offset)
   }
   // The brightest dot wins, so crowded places don't turn white.
   gl.enable(gl.BLEND)
   gl.blendEquation(gl.MAX)
   const uniform = Object.fromEntries(
-    ['turn', 'scale', 'dot_size', 'form', 'time', 'hover', 'pointer'].map((name) => [name, gl.getUniformLocation(program, name)]),
+    ['turn', 'scale', 'dot_size', 'form', 'time', 'hover', 'pointer', 'morph'].map((name) => [name, gl.getUniformLocation(program, name)]),
   )
 
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -169,6 +195,15 @@ function run(canvas: HTMLCanvasElement, dots: Float32Array) {
   let form = still ? 1 : 0
   let hover = 0
   let hovering = false
+  let morph = 0
+  // How far the pinned hero has scrolled: 0 is the globe, 1 the tyre.
+  const track = morphs ? canvas.closest<HTMLElement>('[data-morph-track]') : null
+  const readMorph = () => {
+    if (!track) return 0
+    const rect = track.getBoundingClientRect()
+    const room = rect.height - window.innerHeight
+    return room > 0 ? Math.min(Math.max(-rect.top / room, 0), 1) : 0
+  }
   let pointer: {x: number; y: number} | null = null
   let drag: {x: number; y: number} | null = null
   let frame = 0
@@ -184,14 +219,15 @@ function run(canvas: HTMLCanvasElement, dots: Float32Array) {
     gl.uniform1f(uniform.dot_size, canvas.height / 185)
     gl.uniform1f(uniform.form, form)
     gl.uniform1f(uniform.time, now / 1000)
-    gl.uniform1f(uniform.hover, hover)
+    gl.uniform1f(uniform.hover, hover * (1 - morph))
+    gl.uniform1f(uniform.morph, morph)
     if (pointer) {
       const [x, y] = [(pointer.x * aspect) / RADIUS, pointer.y / RADIUS]
       const beyond = Math.hypot(x, y)
       gl.uniform3f(uniform.pointer, x, y, beyond < 1 ? Math.sqrt(1 - beyond * beyond) : 0)
     }
     gl.clear(gl.COLOR_BUFFER_BIT)
-    gl.drawArrays(gl.POINTS, 0, dots.length / 5)
+    gl.drawArrays(gl.POINTS, 0, dots.length / 6)
   }
 
   const tick = (now: number) => {
@@ -203,6 +239,8 @@ function run(canvas: HTMLCanvasElement, dots: Float32Array) {
       angle += (SPIN + push) * seconds
     }
     hover += ((hovering ? 1 : 0) - hover) * (1 - Math.exp(-seconds * 6))
+    // Eased towards the scroll position, so a quick scroll still looks smooth.
+    morph += (readMorph() - morph) * (1 - Math.exp(-seconds * 8))
     draw(now)
     frame = requestAnimationFrame(tick)
   }

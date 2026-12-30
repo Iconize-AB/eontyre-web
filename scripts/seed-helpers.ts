@@ -31,6 +31,9 @@ export const PAGE_IDS: Record<string, string> = {
   '/news': 'page-news',
   '/pricing': 'page-pricing',
   '/blog': 'page-blog',
+  '/tire-software': 'page-tire-software',
+  '/e-commerce': 'page-e-commerce',
+  '/data': 'page-data',
   '/request-demo': 'page-request-demo',
   '/legal/privacy-policy': 'page-legal-privacy-policy',
   '/legal/data-processing': 'page-legal-data-processing',
@@ -101,11 +104,13 @@ export function pt(...paragraphs: (string | Inline[])[]) {
   })
 }
 
-const settings = (overrides: {background?: 'surface'; anchorId?: string; paddingTop?: 'none'} = {}) => ({
+const settings = (overrides: {background?: 'surface'; anchorId?: string; paddingTop?: 'none'; hidden?: boolean} = {}) => ({
   theme: 'dark',
   background: overrides.background ?? 'default',
   paddingTop: overrides.paddingTop ?? 'default',
   ...(overrides.anchorId && {anchorId: overrides.anchorId}),
+  // Built but not shown on the site until someone switches it on in the Studio.
+  hideOnSite: Boolean(overrides.hidden),
 })
 
 type Settings = Parameters<typeof settings>[0]
@@ -270,6 +275,7 @@ export const bigCta = (
     eyebrow?: string
     heading: string
     button: [label: string, target: string]
+    secondButton?: [label: string, target: string]
     image?: ReturnType<typeof image>
     showGlobe?: boolean
   },
@@ -279,7 +285,10 @@ export const bigCta = (
   _type: 'bigCtaBlock',
   eyebrow: fields.eyebrow,
   heading: fields.heading,
-  buttons: [button(fields.button[0], fields.button[1])],
+  buttons: [
+    button(fields.button[0], fields.button[1]),
+    ...(fields.secondButton ? [button(fields.secondButton[0], fields.secondButton[1], 'outline')] : []),
+  ],
   showGlobe: Boolean(fields.showGlobe),
   image: fields.image,
   ...settings(options),
@@ -498,5 +507,86 @@ export const faqGroups = (
   contactTitle: fields.contactTitle,
   contactBody: fields.contactBody,
   contactButton: fields.contactButton && {...fields.contactButton, _key: undefined},
+  ...settings(options),
+})
+
+// ---- Blocks of the content plan (December 2026). Keep field names in step with src/blocks/*/schema.ts.
+
+export const globeHero = (fields: {eyebrow?: string; heading: string; body?: string; buttons?: ReturnType<typeof button>[]; morph?: boolean}) => ({
+  _key: key(),
+  _type: 'globeHeroBlock',
+  ...fields,
+  morph: fields.morph ?? true,
+  theme: 'dark',
+  background: 'default',
+  hideOnSite: false,
+})
+
+export const liveStats = (
+  fields: {eyebrow?: string; heading: string; items: [value: string, label: string, suffix?: string][]; note?: string},
+  options?: Settings,
+) => ({
+  _key: key(),
+  _type: 'liveStatsBlock',
+  eyebrow: fields.eyebrow,
+  heading: fields.heading,
+  items: fields.items.map(([value, label, suffix]) => ({_key: key(), _type: 'liveStat', value, label, ...(suffix && {suffix})})),
+  note: fields.note,
+  ...settings(options),
+})
+
+export const splitFeature = (
+  fields: {
+    eyebrow?: string
+    heading: string
+    body?: ReturnType<typeof pt>
+    points?: [title: string, text?: string][]
+    buttons?: ReturnType<typeof button>[]
+    image?: ReturnType<typeof image>
+    screen?: ReturnType<typeof image>
+    imagePosition?: 'left' | 'right'
+  },
+  options?: Settings,
+) => ({
+  _key: key(),
+  _type: 'splitFeatureBlock',
+  eyebrow: fields.eyebrow,
+  heading: fields.heading,
+  body: fields.body,
+  points: fields.points?.map(([title, text]) => ({_key: key(), _type: 'featurePoint', title, ...(text && {text})})),
+  buttons: fields.buttons,
+  image: fields.image,
+  screen: fields.screen,
+  imagePosition: fields.imagePosition ?? 'right',
+  ...settings(options),
+})
+
+export const logoWall = (fields: {eyebrow?: string; heading: string; body?: string; button?: ReturnType<typeof button>}, options?: Settings) => ({
+  _key: key(),
+  _type: 'logoWallBlock',
+  eyebrow: fields.eyebrow,
+  heading: fields.heading,
+  body: fields.body,
+  button: fields.button && {...fields.button, _key: undefined},
+  ...settings(options),
+})
+
+export const latestPosts = (fields: {eyebrow?: string; heading: string; readLabel: string; allLink?: ReturnType<typeof button>}, options?: Settings) => ({
+  _key: key(),
+  _type: 'latestPostsBlock',
+  eyebrow: fields.eyebrow,
+  heading: fields.heading,
+  readLabel: fields.readLabel,
+  allLink: fields.allLink && {...fields.allLink, _key: undefined},
+  ...settings(options),
+})
+
+export const team = (fields: {eyebrow?: string; heading: string; body?: string; people?: [name: string, role: string][]}, options?: Settings) => ({
+  _key: key(),
+  _type: 'teamBlock',
+  eyebrow: fields.eyebrow,
+  heading: fields.heading,
+  body: fields.body,
+  people: (fields.people ?? []).map(([name, role]) => ({_key: key(), _type: 'person', name, role})),
   ...settings(options),
 })

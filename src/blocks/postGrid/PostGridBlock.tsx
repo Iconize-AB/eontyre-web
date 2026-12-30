@@ -57,7 +57,7 @@ export function PostGridBlock({block}: {block: Block}) {
   )
 }
 
-function PostCard({post, readLabel}: {post: Post; readLabel: string | null}) {
+export function PostCard({post, readLabel}: {post: Pick<Post, 'href' | 'mainImage' | 'category' | 'title' | 'excerpt'>; readLabel: string | null}) {
   return (
     <Link
       href={post.href ?? '#'}

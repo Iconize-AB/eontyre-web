@@ -20,7 +20,7 @@ export const postGridBlockFields = /* groq */ `
       title,
       category,
       excerpt,
-      "href": string($prefix) + "/blog/" + slug.current,
+      "href": string($prefix) + "/news/" + slug.current,
       mainImage{${imageFields}}
     },
     ${blockSettings}

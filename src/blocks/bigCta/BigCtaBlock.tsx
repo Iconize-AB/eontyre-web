@@ -9,7 +9,7 @@ type Block = BlockOf<'bigCtaBlock'>
 
 /** Centered closing call to action: small label, big heading, one button, with an optional globe or image behind. */
 export function BigCtaBlock({block}: {block: Block}) {
-  const button = block.buttons?.[0]
+  const buttons = block.buttons?.filter((button) => button.label) ?? []
 
   return (
     <Section settings={block} padded={false} className="relative overflow-hidden">
@@ -33,7 +33,13 @@ export function BigCtaBlock({block}: {block: Block}) {
           {/* Narrower over the globe, so the text stays inside it. */}
           <h2 className={`type-title ${block.showGlobe ? 'max-w-[580px]' : 'max-w-[940px]'}`}>{block.heading}</h2>
         </Reveal>
-        {button && <Button button={button} className="pointer-events-auto" />}
+        {buttons.length > 0 && (
+          <div className="pointer-events-auto flex flex-wrap justify-center gap-3">
+            {buttons.map((button, index) => (
+              <Button key={button._key} button={index === 1 ? {...button, variant: 'outline'} : button} />
+            ))}
+          </div>
+        )}
       </div>
     </Section>
   )

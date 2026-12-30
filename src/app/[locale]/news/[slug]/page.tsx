@@ -16,7 +16,7 @@ import {buildMetadata} from '@/sanity/metadata'
 import {i18nParams} from '@/sanity/params'
 import {POST_QUERY, POST_SLUGS_QUERY} from '@/sanity/queries'
 
-type Props = PageProps<'/[locale]/blog/[slug]'>
+type Props = PageProps<'/[locale]/news/[slug]'>
 
 export async function generateStaticParams() {
   const locale = await localeParam()
@@ -34,7 +34,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   if (!data) return {}
   return buildMetadata({
     locale,
-    path: `/blog/${data.slug}`,
+    path: `/news/${data.slug}`,
     title: data.title,
     description: data.excerpt,
     seo: data.seo,
@@ -67,7 +67,7 @@ async function DraftPost({params}: Pick<Props, 'params'>) {
 async function PostContent({locale, slug, ...options}: {locale: Locale; slug: string} & FetchOptions) {
   const {data: post} = await cachedSanity({query: POST_QUERY, params: {slug, ...i18nParams(locale)}, ...options})
   if (!post) notFound()
-  const blogPath = localizedPath(locale, '/blog')
+  const blogPath = localizedPath(locale, '/news')
   const label = [post.category, post.readTime].filter(Boolean).join(' · ')
   const cta = post.closingCta?.heading ? (post.closingCta as unknown as BlockOf<'bigCtaBlock'>) : null
 

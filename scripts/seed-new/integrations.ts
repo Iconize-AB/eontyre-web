@@ -1,6 +1,6 @@
 import {LexoRank} from 'lexorank'
 
-import {bigCta, image, key, link, page, pageHero, pt} from '../seed-helpers'
+import {bigCta, image, key, link, page, pageHero, pt, splitFeature} from '../seed-helpers'
 import type {AssetFn} from './types'
 
 /** The 24px line icons of the captured site, shown dark on the light icon tile. */
@@ -15,6 +15,19 @@ const ICONS = {
   booking: 'WRdoGxafoZKdYRU1yObEAl4Cnsc.svg',
 } as const
 type Icon = keyof typeof ICONS
+
+/** Images already in Sanity. */
+const IMG = {
+  warehouse: 'image-1096dcd2064d42c42e330c6da0dd254c83662b1c-1800x1200-jpg',
+  liftWheel: 'image-0776fd6a054c8b1791f744f04b56ccc762e8351b-1800x2700-jpg',
+  productShowcase: 'image-e53f1a9969872c50d2eb7e3bfedfd85638c1c559-1536x1024-png',
+  counter: 'image-cebea3866fd9d4411d4a0ab24ba1e62ba167257b-1344x896-jpg',
+  repair: 'image-87cfd065dc25e58cc50cbe7b77ae53107921d322-1800x2700-jpg',
+  calendar: 'image-953e31d4478ce2e7d1c42fdad2e6c4a63966cf6d-1536x1024-png',
+  screenStock: 'image-4829d1b4712521a469c566ca36b594ba675750b7-1254x1254-svg',
+  screenInvoicing: 'image-b4fe41d4803f542b8e7ad1a33cc8519286081b28-1254x1254-svg',
+  screenOverview: 'image-4007a9a30db5e2148de4c998c34d37e217ff0d49-1254x1254-svg',
+}
 
 export const assetFiles: string[] = Object.values(ICONS)
 
@@ -432,16 +445,58 @@ export function build(asset: AssetFn): object[] {
   const integrationsPage = page(
     'integrations',
     'Eontyre Integrations — Connect your workshop tools',
-    'Connect the work in Eontyre with accounting, tyre suppliers and workshop equipment. We’ll help confirm the right connections for your setup.',
+    'Connect Eontyre with tire and wheel suppliers, workshop equipment, accounting, payments, spare parts and reporting.',
     [
+      // The plan asks to confirm the number of integrations before it is used, so the introduction gives none.
       pageHero({
         eyebrow: 'EONTYRE / INTEGRATIONS',
-        heading: 'Your workshop. Your tools. Connected.',
-        body: pt(
-          'Connect the work in Eontyre with accounting, tyre suppliers and workshop equipment. We’ll help confirm the right connections for your setup.',
-        ),
+        heading: 'World of Integrations.',
+        body: pt('Eontyre connects to the suppliers, equipment and systems your business already uses, so data flows without double entry.'),
       }),
-      market,
+      splitFeature({
+        eyebrow: 'TIRE & WHEEL SUPPLIERS',
+        heading: 'Connect directly to your suppliers.',
+        body: pt('See supplier stock and prices next to your own and order directly, with deliveries and stock updated in Eontyre.'),
+        image: image(IMG.warehouse, 'Tire warehouse'),
+        screen: image(IMG.screenStock, 'Stock in Eontyre'),
+      }),
+      splitFeature({
+        eyebrow: 'HARDWARE',
+        heading: 'Connect your workshop equipment.',
+        body: pt('Bring readings from workshop equipment, such as tread depth measurements, straight into the wheel records.'),
+        image: image(IMG.liftWheel, 'Wheel on a workshop lift'),
+        imagePosition: 'left',
+      }),
+      splitFeature({
+        eyebrow: 'ACCOUNTING',
+        heading: 'Less double entry. More connected accounting.',
+        body: pt('Invoices and payments are sent to your accounting system automatically, so the books match the work done in the workshop.'),
+        image: image(IMG.productShowcase, 'Eontyre overview'),
+        screen: image(IMG.screenInvoicing, 'Invoicing in Eontyre'),
+      }),
+      splitFeature({
+        eyebrow: 'PAYMENTS',
+        heading: 'Make payments easier for your customers.',
+        body: pt('Take card, invoice and mobile payments at the counter and online, connected to the order.'),
+        image: image(IMG.counter, 'Customer paying at a workshop counter'),
+        imagePosition: 'left',
+      }),
+      splitFeature({
+        eyebrow: 'SPARE PARTS',
+        heading: 'Connect to your parts suppliers.',
+        body: pt('Find and order spare parts from your suppliers without leaving Eontyre.'),
+        image: image(IMG.repair, 'Mechanic repairing a wheel'),
+      }),
+      splitFeature({
+        eyebrow: 'REPORTING & STATISTICS',
+        heading: 'Turn everyday activity into useful insights.',
+        body: pt('Send your sales, stock and workshop activity to the reporting tools you use and follow the business over time.'),
+        image: image(IMG.calendar, 'Eontyre calendar on a screen'),
+        screen: image(IMG.screenOverview, 'Workshop overview in Eontyre'),
+        imagePosition: 'left',
+      }),
+      // The searchable directory: proposed, not launched, so hidden for now.
+      {...market, heading: 'Explore our integrations.', hideOnSite: true},
       bigCta({
         eyebrow: 'LET’S CHECK YOUR SETUP',
         heading: 'Bring your tools. We’ll explore the connections.',

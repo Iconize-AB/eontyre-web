@@ -1,4 +1,4 @@
-import {bigCta, image, key, link, navItem, page} from '../seed-helpers'
+import {image, key, link, navItem} from '../seed-helpers'
 import type {AssetFn} from './types'
 
 /** Images used by the site chrome. The lockup is the captured site's logo; the landscape is already in Sanity. */
@@ -24,11 +24,12 @@ export function siteSettings(asset: AssetFn) {
     footerWordmark: image(lockup, 'Eontyre'),
     footerImage: image(LANDSCAPE, 'Black sand dunes'),
     navItems: [
-      navItem('Home', '/'),
+      navItem('Tire Software', '/tire-software'),
+      navItem('E-commerce', '/e-commerce'),
       navItem('Integrations', '/integrations'),
-      navItem('Contact', '/request-demo'),
-      navItem('Pricing', '/pricing'),
-      navItem('Blog', '/blog'),
+      navItem('Data', '/data'),
+      navItem('News', '/news'),
+      navItem('About', '/about'),
     ],
     primaryCta: {_type: 'navItem', label: 'Request a demo', link: link('/request-demo')},
     tagline: 'Every wheel. Every season. Connected.',
@@ -38,10 +39,13 @@ export function siteSettings(asset: AssetFn) {
         _type: 'footerColumn',
         title: 'Explore',
         links: [
-          navItem('Home', '/'),
+          navItem('Tire Software', '/tire-software'),
+          navItem('E-commerce', '/e-commerce'),
           navItem('Integrations', '/integrations'),
+          navItem('Data', '/data'),
+          navItem('News', '/news'),
+          navItem('About', '/about'),
           navItem('Pricing', '/pricing'),
-          navItem('Blog', '/blog'),
           navItem('Request a demo', '/request-demo'),
         ],
       },
@@ -65,23 +69,4 @@ export function siteSettings(asset: AssetFn) {
       link: {_type: 'navItem', label: 'Privacy policy', link: link('/legal/privacy-policy')},
     },
   }
-}
-
-/** The home page: the lead's closing call to action plus the sections other modules provide. */
-export function homePage(sections: unknown[]) {
-  const doc = page(
-    'home',
-    'Home',
-    'Connect bookings, work orders, tyre hotel, stock and invoicing in one web application. Discover Eontyre for your workshop and your next season.',
-    [
-      ...sections,
-      bigCta({
-        eyebrow: 'CONNECT WITH EONTYRE',
-        heading: 'WORLD OF TIRES. Powered by Eontyre.',
-        button: ['Request a demo', '/request-demo'],
-        showGlobe: true,
-      }),
-    ],
-  )
-  return {...doc, seo: {...doc.seo, title: 'Eontyre — Business software for tyre workshops'}}
 }

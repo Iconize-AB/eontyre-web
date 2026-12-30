@@ -1,3 +1,9 @@
+import {globeHeroBlockFields} from './globeHero/query'
+import {liveStatsBlockFields} from './liveStats/query'
+import {splitFeatureBlockFields} from './splitFeature/query'
+import {logoWallBlockFields} from './logoWall/query'
+import {latestPostsBlockFields} from './latestPosts/query'
+import {teamBlockFields} from './team/query'
 import {bigCtaBlockFields} from './bigCta/query'
 import {heroSceneBlockFields} from './heroScene/query'
 import {platformBlockFields} from './platform/query'
@@ -35,6 +41,13 @@ export const blocksProjection = /* groq */ `
   blocks[]{
     _key,
     _type,
+    hideOnSite,
+    ${globeHeroBlockFields},
+    ${liveStatsBlockFields},
+    ${splitFeatureBlockFields},
+    ${logoWallBlockFields},
+    ${latestPostsBlockFields},
+    ${teamBlockFields},
     ${heroBlockFields},
     ${bigCtaBlockFields},
     ${heroSceneBlockFields},

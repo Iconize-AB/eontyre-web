@@ -20,12 +20,12 @@ export const bigCtaBlock = defineType({
     }),
     defineField({
       name: 'buttons',
-      title: 'Button',
+      title: 'Buttons',
       type: 'array',
       group: 'content',
-      description: 'The first button is shown.',
+      description: 'One or two. The second is an outline button.',
       of: [defineArrayMember({type: 'button'})],
-      validation: (rule) => rule.max(1),
+      validation: (rule) => rule.max(2),
     }),
     defineField({
       name: 'showGlobe',
